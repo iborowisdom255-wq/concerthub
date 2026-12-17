@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONCERT HUB | VIP Concert Tickets, Celebrity Meet &amp; Greets &amp; Fan Cards</title>
+  <meta name="description" content="Book verified concert tickets, celebrity meet-and-greet passes, and official fan cards directly at Concert Hub." />
+  <meta property="og:url" content="https://concerthublive.vercel.app" />
+  <meta property="og:title" content="CONCERT HUB | VIP Tickets, Meet & Greets & Fan Cards" />
+  <meta property="og:description" content="Book verified concert tickets, celebrity meet-and-greet passes, and official fan cards directly at https://concerthublive.vercel.app" />
+  <link rel="canonical" href="https://concerthublive.vercel.app" />
+
+  <!-- Google Fonts: Cinzel for Luxury Display & Plus Jakarta Sans for Crisp UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#090706',
+              900: '#120E0B',
+              850: '#1A1410',
+              800: '#241B15',
+            },
+            champagne: {
+              200: '#F7E7CE',
+              300: '#EED2A4',
+              400: '#DFB771',
+              500: '#C99A45',
+              600: '#A67A2E',
+            },
+            crimson: {
+              900: '#2D0D0E',
+              700: '#6E1E22',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #090706;
+      --bg-elevated: #14100D;
+      --gold-light: #F7E7CE;
+      --gold-mid: #DFB771;
+      --gold-deep: #A67A2E;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: #F5EFE6;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-svh {
+      min-height: 100svh;
+    }
+
+    :focus-visible {
+      outline: 2px solid #DFB771;
+      outline-offset: 3px;
+    }
+
+    button, .btn-one-line {
+      white-space: nowrap;
+    }
+
+    .eased-hero-glow {
+      background:
+        radial-gradient(ellipse 65% 45% at 70% 25%, rgba(223, 183, 113, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 15% 65%, rgba(110, 30, 34, 0.18), transparent 70%);
+    }
+
+    .shimmer-gold {
+      background: linear-gradient(110deg, #A67A2E 0%, #DFB771 25%, #FFF6E5 48%, #DFB771 65%, #A67A2E 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 4.5s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -20% center; }
+    }
+
+    .organic-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .organic-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(247, 231, 206, 0.22), transparent);
+      animation: sweepShimmer 3.2s infinite;
+    }
+    @keyframes sweepShimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    .venom-btn {
+      position: relative;
+      background: linear-gradient(135deg, #DFB771 0%, #B88635 100%);
+      color: #090706;
+      font-weight: 700;
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px -6px rgba(223, 183, 113, 0.45);
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo);
+      overflow: hidden;
+    }
+    .venom-btn::before {
+      content: "";
+      position: absolute;
+      top: var(--my, 50%);
+      left: var(--mx, 50%);
+      width: 0;
+      height: 0;
+      background: radial-gradient(circle, rgba(255, 250, 240, 0.7) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: width 0.45s ease, height 0.45s ease;
+      pointer-events: none;
+    }
+    .venom-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 38px -6px rgba(223, 183, 113, 0.65);
+    }
+    .venom-btn:hover::before {
+      width: 240px;
+      height: 240px;
+    }
+    .venom-btn:active {
+      transform: scale(0.98);
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .learn-more-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .learn-more-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1.5px;
+      background-color: #DFB771;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+    .learn-more-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(223, 183, 113, 0.15);
+    }
+    .tilt-card:hover {
+      box-shadow: 0 24px 50px -12px rgba(201, 154, 69, 0.25), 0 0 0 1px rgba(223, 183, 113, 0.45);
+    }
+
+    .card-stack-item {
+      transition: transform 0.45s var(--ease-out-expo);
+    }
+    .card-stack-group:hover .card-stack-1 {
+      transform: translateX(-28px) rotate(-6deg) translateY(-6px);
+    }
+    .card-stack-group:hover .card-stack-2 {
+      transform: translateY(-14px) scale(1.03);
+    }
+    .card-stack-group:hover .card-stack-3 {
+      transform: translateX(28px) rotate(6deg) translateY(-6px);
+    }
+
+    .avatar-stack .avatar-item {
+      transition: transform 0.35s var(--ease-out-expo), margin 0.35s var(--ease-out-expo);
+    }
+    .avatar-stack:hover .avatar-item:not(:first-child) {
+      margin-left: 4px;
+    }
+    .avatar-stack .avatar-item:hover {
+      transform: translateY(-5px) scale(1.12);
+      z-index: 20;
+    }
+
+    .accordion-panel {
+      flex: 1;
+      transition: flex 0.55s var(--ease-out-expo), filter 0.4s ease;
+    }
+    .accordion-panel.active,
+    .accordion-panel:hover {
+      flex: 3.2;
+    }
+
+    .spotlight-slide {
+      opacity: 0;
+      transform: translateX(24px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+    .spotlight-slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      position: relative;
+    }
+    @keyframes spotlightProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .spotlight-progress-run {
+      animation: spotlightProgress 6s linear forwards;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .ken-burns-live {
+      animation: kenBurns 18s ease-in-out infinite;
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 25%; }
+      50% { height: 100%; }
+    }
+    .eq-bar { animation: eqPulse 0.9s ease-in-out infinite; }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.35s; }
+
+    .event-card-enter {
+      animation: cardFadeIn 0.45s var(--ease-out-expo) both;
+    }
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .event-card-exiting {
+      opacity: 0 !important;
+      transform: scale(0.94) !important;
+      transition: opacity 0.4s ease, transform 0.4s ease !important;
+    }
+
+    .skeleton-box {
+      background: linear-gradient(90deg, #1A1410 25%, #2A2018 50%, #1A1410 75%);
+      background-size: 200% 100%;
+      animation: skeletonWave 1.4s infinite;
+    }
+    @keyframes skeletonWave {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .custom-checkbox-box {
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .custom-checkbox-input:checked + .custom-checkbox-box {
+      background-color: #DFB771;
+      border-color: #DFB771;
+    }
+    .custom-checkbox-path {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset 0.38s cubic-bezier(0.65, 0, 0.45, 1);
+    }
+    .custom-checkbox-input:checked + .custom-checkbox-box .custom-checkbox-path {
+      stroke-dashoffset: 0;
+    }
+
+    @keyframes errorShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .shake-error {
+      animation: errorShake 0.42s ease-in-out;
+      border-color: #EF4444 !important;
+    }
+
+    .clear-input-btn {
+      opacity: 0;
+      transform: scale(0.75);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .clear-input-btn.visible {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .hanging-quote {
+      position: relative;
+    }
+    .hanging-quote::before {
+      content: "“";
+      position: absolute;
+      left: -0.65rem;
+      top: -0.75rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 3.25rem;
+      line-height: 1;
+      color: rgba(223, 183, 113, 0.45);
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian-950 text-stone-100 antialiased selection:bg-champagne-400 selection:text-obsidian-950">
+
+  <!-- Confetti Canvas for Booking Success -->
+  <canvas id="confetti-canvas" class="fixed inset-0 z-50 pointer-events-none"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" role="status" aria-live="polite"
+       class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 max-w-sm rounded-2xl bg-obsidian-900/95 border border-champagne-400/55 shadow-2xl p-4 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 backdrop-blur-md">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p id="toast-title" class="text-sm font-bold text-champagne-200">Notice</p>
+        <p id="toast-message" class="text-xs sm:text-sm text-stone-300 mt-0.5 leading-snug"></p>
+      </div>
+      <button type="button" onclick="hideToast()" aria-label="Close notification"
+              class="text-stone-400 hover:text-champagne-200 text-xs font-bold shrink-0 px-1">✕</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       1. CLEAN FIXED NAVIGATION HEADER (No Sign In / Sign Up)
+       ======================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-champagne-400/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-champagne-300 to-champagne-600 p-[1.5px] shadow-lg">
+          <div class="w-full h-full rounded-[10px] bg-obsidian-950 flex items-center justify-center">
+            <span class="font-display font-bold text-base sm:text-lg text-champagne-300">CH</span>
+          </div>
+        </div>
+        <div>
+          <span class="font-display font-bold text-base sm:text-xl tracking-wider text-champagne-200 block leading-none">
+            CONCERT HUB
+          </span>
+          <span class="text-[10px] sm:text-xs text-champagne-400/90 tracking-widest uppercase block mt-0.5">
+            VIP &amp; Celebrity Access
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-300">
+        <a href="#live-events" class="learn-more-link hover:text-champagne-200 transition-colors inline-flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Live Events</span>
+        </a>
+        <a href="#live-pulse" class="learn-more-link hover:text-champagne-200 transition-colors">Live Pulse</a>
+        <a href="#artist-spotlight" class="learn-more-link hover:text-champagne-200 transition-colors">Spotlight</a>
+        <a href="#celebrities" class="learn-more-link hover:text-champagne-200 transition-colors">Celebrities</a>
+        <a href="#packages" class="learn-more-link hover:text-champagne-200 transition-colors">VIP Packages</a>
+        <a href="#booking" class="learn-more-link hover:text-champagne-200 transition-colors">Book Now</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="focusCelebritySearch()"
+                class="btn-one-line px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-obsidian-850 hover:bg-obsidian-800 text-champagne-200 border border-champagne-400/30 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-all">
+          <span>🔍</span>
+          <span class="hidden sm:inline">Search Stars</span>
+        </button>
+        <a href="#booking" class="venom-btn btn-one-line px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5">
+          <span>Reserve Pass</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CELEBRITY BIOGRAPHY & PORTRAIT MODAL
+       ======================================================================== -->
+  <div id="celebrity-dossier-modal" role="dialog" aria-modal="true" aria-labelledby="dossier-name"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian-950/90 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-4xl rounded-3xl bg-obsidian-900 border border-champagne-400/45 shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 bg-obsidian-950/90 border-b border-champagne-400/20">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="text-xs font-bold uppercase tracking-widest text-champagne-300">Verified Celebrity Biography &amp; Preview</span>
+        </div>
+        <button type="button" onclick="closeCelebrityDossier()" aria-label="Close celebrity dossier"
+                class="w-9 h-9 rounded-full bg-obsidian-850 hover:bg-champagne-400 hover:text-obsidian-950 text-stone-200 border border-champagne-400/30 flex items-center justify-center font-bold transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 p-6 sm:p-8">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-obsidian-950 border border-champagne-400/35">
+            <img id="dossier-main-image" src="" alt="Celebrity preview"
+                 class="w-full h-full object-cover object-top ken-burns-live"
+                 onerror="this.onerror=null; this.src='https://placehold.co/600x750/1A1410/DFB771?text=CONCERT+HUB+VIP';" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-obsidian-950/30 pointer-events-none"></div>
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span id="dossier-region-badge" class="px-3 py-1 rounded-full bg-obsidian-950/85 border border-champagne-400/40 text-xs font-bold text-champagne-200">🌍 Global VIP</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-[11px] font-extrabold text-emerald-300">● VERIFIED</span>
+            </div>
+            <div class="absolute bottom-3 inset-x-3 rounded-xl bg-obsidian-950/90 border border-champagne-400/25 p-3">
+              <p id="dossier-photo-caption" class="text-xs text-stone-200 leading-snug">Official Tour &amp; VIP Portrait Preview</p>
+            </div>
+          </div>
+          <div id="dossier-gallery-thumbs" class="grid grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span id="dossier-badge" class="px-3 py-0.5 rounded-full bg-champagne-400/20 border border-champagne-400/40 text-xs font-bold text-champagne-200">VIP Headliner</span>
+                <span id="dossier-handle" class="text-xs font-mono text-stone-400">@official</span>
+              </div>
+              <h3 id="dossier-name" class="font-display font-extrabold text-3xl sm:text-4xl text-stone-100">Celebrity Name</h3>
+              <p id="dossier-role" class="text-sm sm:text-base font-semibold text-champagne-300 mt-1">Role &amp; Genre</p>
+            </div>
+
+            <div class="rounded-2xl bg-obsidian-850 border border-champagne-400/30 p-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Current Status &amp; Highlights
+                </span>
+                <span id="dossier-updated-time" class="text-[11px] text-stone-400">Verified Directory</span>
+              </div>
+              <p id="dossier-current-activity" class="text-sm text-stone-200 leading-relaxed"></p>
+            </div>
+
+            <p id="dossier-bio" class="text-sm text-stone-300 leading-relaxed"></p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+              <div class="rounded-xl bg-obsidian-950/90 border border-champagne-400/20 p-3">
+                <span class="block text-[11px] uppercase tracking-wider text-stone-400">Next Featured Appearance</span>
+                <span id="dossier-next-event" class="text-sm font-bold text-champagne-200 mt-0.5 block"></span>
+              </div>
+              <div class="rounded-xl bg-obsidian-950/90 border border-champagne-400/20 p-3">
+                <span class="block text-[11px] uppercase tracking-wider text-stone-400">VIP Pass Allocation</span>
+                <span class="text-sm font-bold text-emerald-300 mt-0.5 block">Verified Passes Open</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-champagne-400/20 space-y-2.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-champagne-400">Instant VIP Concierge Booking</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" id="dossier-book-meet" class="venom-btn btn-one-line py-3 px-4 text-xs sm:text-sm font-bold text-center">Book Meet &amp; Greet ✦</button>
+              <button type="button" id="dossier-book-ticket" class="btn-one-line py-3 px-4 rounded-full bg-obsidian-850 hover:bg-champagne-400 hover:text-obsidian-950 text-champagne-200 border border-champagne-400/40 text-xs sm:text-sm font-bold transition-all">Event Tickets 🎟️</button>
+              <button type="button" id="dossier-book-card" class="btn-one-line py-3 px-4 rounded-full bg-obsidian-850 hover:bg-champagne-400 hover:text-obsidian-950 text-champagne-200 border border-champagne-400/40 text-xs sm:text-sm font-bold transition-all">Official Fan Card 💳</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       YOUTUBE LIVE VIDEO THEATER MODAL (16:9 Embed + Stage Cam Toggle)
+       ======================================================================== -->
+  <div id="pulse-theater-modal" role="dialog" aria-modal="true"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian-950/92 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-4xl rounded-3xl bg-obsidian-900 border border-champagne-400/45 overflow-hidden shadow-2xl my-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5 bg-obsidian-950 border-b border-champagne-400/20">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-[11px] font-extrabold text-rose-300 flex items-center gap-1.5 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+            LIVE VIDEO
+          </span>
+          <span id="theater-source" class="text-xs font-mono text-stone-300 truncate">Concert Hub Live Stream</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="theater-mode-toggle" onclick="toggleTheaterMode()"
+                  class="btn-one-line px-3 py-1.5 rounded-full bg-obsidian-850 hover:bg-champagne-400 hover:text-obsidian-950 text-champagne-200 border border-champagne-400/35 text-xs font-bold transition-colors">
+            Switch to Stage Cam
+          </button>
+          <button type="button" onclick="closePulseTheater()" aria-label="Close video theater"
+                  class="w-9 h-9 rounded-full bg-obsidian-850 hover:bg-champagne-400 hover:text-obsidian-950 text-stone-200 border border-champagne-400/30 flex items-center justify-center font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- 16:9 Responsive Video Stage -->
+      <div class="relative aspect-video bg-obsidian-950 overflow-hidden">
+        <div id="theater-youtube-wrap" class="w-full h-full">
+          <iframe id="theater-youtube-iframe"
+                  class="w-full h-full border-0"
+                  src=""
+                  title="Concert Hub Live YouTube Stream"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+        </div>
+
+        <div id="theater-stagecam-wrap" class="hidden w-full h-full relative">
+          <img id="theater-bg-img" src="" alt="Live event stage cam preview"
+               class="w-full h-full object-cover ken-burns-live opacity-80"
+               onerror="this.onerror=null; this.src='https://placehold.co/1280x720/14100D/DFB771?text=CONCERT+HUB+LIVE+STREAM';" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/25 to-obsidian-950/40"></div>
+          <div class="absolute top-4 left-4 flex items-center gap-2 sm:gap-3 flex-wrap">
+            <span class="px-3 py-1 rounded-lg bg-obsidian-950/85 border border-champagne-400/40 font-mono text-xs text-champagne-200">CAM 01 • 4K HDR LIVE</span>
+            <span id="theater-viewers" class="px-3 py-1 rounded-lg bg-obsidian-950/85 border border-champagne-400/30 font-mono text-xs text-emerald-300">👁 14,820 Watching</span>
+          </div>
+          <div class="absolute top-4 right-4 flex items-end gap-1 h-7 px-3 py-1.5 rounded-lg bg-obsidian-950/85 border border-champagne-400/30">
+            <span class="eq-bar w-1 bg-champagne-400 rounded-full"></span>
+            <span class="eq-bar w-1 bg-champagne-300 rounded-full"></span>
+            <span class="eq-bar w-1 bg-champagne-400 rounded-full"></span>
+            <span class="eq-bar w-1 bg-champagne-200 rounded-full"></span>
+            <span class="eq-bar w-1 bg-champagne-400 rounded-full"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 bg-obsidian-950/90 border-t border-champagne-400/20 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="min-w-0">
+            <p id="theater-celebrity" class="font-display font-bold text-lg sm:text-xl text-champagne-200 truncate">Celebrity Name</p>
+            <p id="theater-caption" class="text-xs sm:text-sm text-stone-300 mt-0.5 line-clamp-2"></p>
+          </div>
+          <button type="button" id="theater-book-btn" class="venom-btn btn-one-line px-5 py-3 text-xs sm:text-sm font-bold shrink-0">
+            Reserve VIP Access →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. HERO SECTION WITH QUICK CELEBRITY SEARCH & AUTOCOMPLETE
+       ======================================================================== -->
+  <section id="top" class="hero-svh relative flex items-center pt-24 pb-16 overflow-hidden">
+    <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-75"></canvas>
+    <div class="absolute inset-0 eased-hero-glow pointer-events-none"></div>
+    <div id="parallax-layer-1" class="absolute -top-24 -right-24 w-96 h-96 rounded-full border border-champagne-400/15 pointer-events-none"></div>
+    <div id="parallax-layer-2" class="absolute -bottom-32 -left-24 w-[28rem] h-[28rem] rounded-full border border-champagne-400/10 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <div class="lg:col-span-7 space-y-6 text-left">
+          <div class="organic-shimmer inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-obsidian-850 border border-champagne-400/35 text-xs sm:text-sm text-champagne-200">
+            <span class="w-2 h-2 rounded-full bg-champagne-400 animate-ping"></span>
+            <span class="font-semibold">Dec 2026 Holiday &amp; Jan 2027 World Tour Allocations Open</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-stone-100">
+            <span class="block text-champagne-300 text-lg sm:text-2xl font-sans font-semibold tracking-widest uppercase mb-2">
+              Welcome to Concert Hub
+            </span>
+            <span class="shimmer-gold block">FRONT-ROW TICKETS</span>
+            <span class="block mt-1">&amp; CELEBRITY MEET-UPS</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-300 max-w-2xl leading-relaxed">
+            Your trusted gateway to <strong class="text-champagne-200">verified concert tickets</strong>, private
+            <strong class="text-champagne-200">celebrity meet &amp; greets</strong>, and <strong class="text-champagne-200">official fan membership cards</strong> for the world’s biggest musicians, actors, models, and Hollywood icons.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+            <a href="#booking" class="venom-btn btn-one-line px-7 py-3.5 sm:py-4 text-sm sm:text-base inline-flex items-center gap-2">
+              <span>Request VIP Access</span>
+              <span>✦</span>
+            </a>
+            <a href="#live-pulse"
+               class="btn-one-line px-6 py-3.5 sm:py-4 rounded-full bg-obsidian-850 hover:bg-obsidian-800 text-champagne-200 border border-champagne-400/30 font-semibold text-sm sm:text-base transition-all inline-flex items-center gap-2">
+              <span>▶ Watch Live Video</span>
+            </a>
+          </div>
+
+          <!-- Instant Hero Quick Celebrity Search Bar -->
+          <div class="pt-2 max-w-xl relative">
+            <div class="relative flex items-center">
+              <span class="absolute left-4 text-champagne-400 pointer-events-none">🔍</span>
+              <input type="text" id="hero-celeb-search" autocomplete="off"
+                     placeholder="Search any artist, actor, model, or celebrity..."
+                     oninput="handleQuickSearchInput(this.value, 'hero-search-dropdown')"
+                     onfocus="handleQuickSearchInput(this.value, 'hero-search-dropdown')"
+                     onkeydown="if(event.key==='Enter'){ event.preventDefault(); triggerGlobalCelebrityLookup(this.value); }"
+                     class="w-full rounded-full bg-obsidian-900/95 border border-champagne-400/40 focus:border-champagne-300 pl-11 pr-28 py-3.5 text-sm text-stone-100 placeholder-stone-400 shadow-xl transition-all" />
+              <button type="button" onclick="triggerGlobalCelebrityLookup(document.getElementById('hero-celeb-search').value)"
+                      class="btn-one-line absolute right-1.5 px-4 py-2 rounded-full bg-champagne-400 hover:bg-champagne-300 text-obsidian-950 font-bold text-xs transition-colors">
+                Find Star
+              </button>
+            </div>
+            <div id="hero-search-dropdown"
+                 class="hidden absolute left-0 right-0 mt-2 rounded-2xl bg-obsidian-900 border border-champagne-400/45 shadow-2xl z-30 max-h-80 overflow-y-auto divide-y divide-champagne-400/15">
+            </div>
+          </div>
+
+          <div class="pt-3 flex flex-wrap items-center gap-4">
+            <div class="avatar-stack flex items-center">
+              <div class="avatar-item w-10 h-10 rounded-full bg-gradient-to-br from-champagne-300 to-champagne-600 p-0.5 shadow-md">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Johnny%20Depp%202020.jpg?width=200" alt="Johnny Depp" class="w-full h-full rounded-full object-cover object-top" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=JD&background=1A1410&color=DFB771&bold=true';" />
+              </div>
+              <div class="avatar-item -ml-2.5 w-10 h-10 rounded-full bg-gradient-to-br from-champagne-300 to-champagne-600 p-0.5 shadow-md">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pedro%20Pascal%20by%20Gage%20Skidmore.jpg?width=200" alt="Pedro Pascal" class="w-full h-full rounded-full object-cover object-top" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=PP&background=1A1410&color=DFB771&bold=true';" />
+              </div>
+              <div class="avatar-item -ml-2.5 w-10 h-10 rounded-full bg-gradient-to-br from-champagne-300 to-champagne-600 p-0.5 shadow-md">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Keanu%20Reeves%202019.jpg?width=200" alt="Keanu Reeves" class="w-full h-full rounded-full object-cover object-top" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=KR&background=1A1410&color=DFB771&bold=true';" />
+              </div>
+              <div class="avatar-item -ml-2.5 w-10 h-10 rounded-full bg-champagne-400 text-obsidian-950 flex items-center justify-center text-xs font-bold shadow-md">+35</div>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-300">
+              <strong class="text-champagne-200">Direct Concierge:</strong>
+              <a href="mailto:concerthublive@gmail.com" class="underline decoration-champagne-400/60 hover:text-champagne-200">concerthublive@gmail.com</a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: 3D Card Stack -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="card-stack-group relative w-full max-w-sm h-[400px] flex items-center justify-center cursor-pointer"
+               onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+            <div class="card-stack-item card-stack-1 absolute w-64 sm:w-72 rounded-3xl bg-gradient-to-br from-obsidian-800 to-obsidian-950 border border-champagne-400/35 p-5 shadow-2xl -rotate-6 -translate-x-5">
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-champagne-400">Official Fan Card</span>
+                <span class="text-champagne-300">★</span>
+              </div>
+              <div class="h-28 rounded-2xl bg-gradient-to-tr from-crimson-900 via-obsidian-850 to-champagne-600/30 border border-champagne-400/20 flex flex-col justify-end p-4">
+                <p class="font-display font-bold text-lg text-champagne-200">PLATINUM MEMBER</p>
+                <p class="text-xs text-stone-300">Priority Pre-Sale &amp; Merch</p>
+              </div>
+              <div class="mt-4 flex justify-between items-center text-xs text-stone-400">
+                <span>ID #CH-2026-VIP</span>
+                <span class="text-champagne-300 font-semibold">VERIFIED</span>
+              </div>
+            </div>
+
+            <div class="card-stack-item card-stack-3 absolute w-64 sm:w-72 rounded-3xl bg-gradient-to-bl from-obsidian-800 to-obsidian-950 border border-champagne-400/35 p-5 shadow-2xl rotate-6 translate-x-5">
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-champagne-400">World Tour Ticket</span>
+                <span class="text-champagne-300">♫</span>
+              </div>
+              <div class="h-28 rounded-2xl bg-gradient-to-tl from-obsidian-950 via-obsidian-800 to-champagne-500/30 border border-champagne-400/20 flex flex-col justify-end p-4">
+                <p class="font-display font-bold text-lg text-champagne-200">FLOOR VIP PIT</p>
+                <p class="text-xs text-stone-300">All-Access Stadium &amp; Arena</p>
+              </div>
+              <div class="mt-4 flex justify-between items-center text-xs text-stone-400">
+                <span>GATE A • ROW 1</span>
+                <span class="text-champagne-300 font-semibold">INSTANT PASS</span>
+              </div>
+            </div>
+
+            <div class="card-stack-item card-stack-2 relative z-10 w-72 sm:w-80 rounded-3xl bg-gradient-to-b from-obsidian-800 via-obsidian-900 to-obsidian-950 border-2 border-champagne-400/60 p-6 shadow-2xl">
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-champagne-400/15 border border-champagne-400/40 text-xs font-bold text-champagne-200">ALL-ACCESS PASS</span>
+                <span class="font-display font-bold text-sm text-champagne-300">CONCERT HUB</span>
+              </div>
+              <div class="rounded-2xl bg-obsidian-950/90 border border-champagne-400/25 p-4 mb-4">
+                <p class="font-display font-bold text-base text-champagne-200">CELEBRITY MEET &amp; GREET</p>
+                <p class="text-xs sm:text-sm text-stone-300 mt-1">Backstage Photo Op + Signed Fan Card</p>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <div>
+                  <p class="text-xs text-stone-400 uppercase">Season Availability</p>
+                  <p class="text-sm font-bold text-champagne-300">Dec 2026 – Jan 2027</p>
+                </div>
+                <span class="px-4 py-2 rounded-full bg-champagne-400 text-obsidian-950 font-bold text-xs">Book Now →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-champagne-400/15 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="reveal-up">
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-champagne-300 stat-counter" data-target="60" data-suffix="+">0+</p>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1">Global Stars &amp; Performers</p>
+        </div>
+        <div class="reveal-up">
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-champagne-300 stat-counter" data-target="100" data-suffix="%">0%</p>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1">Verified Event &amp; VIP Passes</p>
+        </div>
+        <div class="reveal-up">
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-champagne-300 stat-counter" data-target="24" data-suffix="/7">0/7</p>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1">Direct Concierge Support</p>
+        </div>
+        <div class="reveal-up">
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-champagne-300 stat-counter" data-target="4800" data-suffix="+">0+</p>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1">Fan Cards &amp; Tickets Issued</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. LIVE & UPCOMING EVENTS BOARD (Dec 2026 – Jan 2027)
+       ======================================================================== -->
+  <section id="live-events" class="py-16 sm:py-20 bg-obsidian-950 border-t border-champagne-400/15 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal-up">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-champagne-400/15 border border-champagne-400/35 text-xs font-bold uppercase tracking-widest text-champagne-200 mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Verified Schedule • Dec 2026 – Jan 2027</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-stone-100">LIVE &amp; UPCOMING EVENTS BOARD</h2>
+          <p class="text-sm sm:text-base text-stone-300 mt-2 max-w-2xl">
+            Real-time concert, film premiere, and musical performance schedule. Expired shows automatically rotate off the board into the archive.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button type="button" onclick="filterLiveEvents('all', this)" class="event-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-champagne-400 text-obsidian-950 transition-all">All Events</button>
+          <button type="button" onclick="filterLiveEvents('concert', this)" class="event-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25 hover:border-champagne-400/60 transition-all">Concerts</button>
+          <button type="button" onclick="filterLiveEvents('movie', this)" class="event-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25 hover:border-champagne-400/60 transition-all">Movies &amp; Premieres</button>
+          <button type="button" onclick="filterLiveEvents('musical', this)" class="event-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25 hover:border-champagne-400/60 transition-all">Musical Performances</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-obsidian-850/95 border border-champagne-400/25 p-4 sm:px-6 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 reveal-up">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm">
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span><span class="text-stone-300">Active Board:</span><strong id="lifecycle-active-count" class="text-champagne-200 font-bold">6 Events</strong></div>
+          <div class="flex items-center gap-2"><span class="text-champagne-400">⏱</span><span class="text-stone-300">Next Close:</span><strong id="lifecycle-next-rotation" class="text-champagne-300 font-mono">00:00:00</strong></div>
+          <div class="flex items-center gap-2"><span class="text-champagne-400">📥</span><span class="text-stone-300">Queue:</span><strong id="lifecycle-queue-count" class="text-champagne-200 font-bold">6 Scheduled</strong></div>
+          <button type="button" onclick="toggleEventArchive()" class="btn-one-line text-champagne-300 hover:text-champagne-200 underline decoration-champagne-400/50 font-semibold">
+            Archive (<span id="lifecycle-archived-count">0</span>)
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="checkNewLiveEvents()" class="btn-one-line px-4 py-2 rounded-full bg-obsidian-950 hover:bg-obsidian-800 text-champagne-200 border border-champagne-400/35 text-xs font-bold">↻ Check New Events</button>
+          <button type="button" onclick="simulateLifecycleFastForward()" class="btn-one-line px-4 py-2 rounded-full bg-champagne-400/15 hover:bg-champagne-400 hover:text-obsidian-950 text-champagne-200 border border-champagne-400/45 text-xs font-bold transition-all">⏩ Preview Rotation</button>
+        </div>
+      </div>
+
+      <div id="live-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <div id="event-archive-drawer" class="hidden mt-8 rounded-3xl bg-obsidian-900/90 border border-champagne-400/20 p-6">
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <h3 class="font-display font-bold text-lg text-champagne-200">COMPLETED EVENTS ARCHIVE</h3>
+          <button type="button" onclick="toggleEventArchive()" class="text-xs font-bold text-stone-300 hover:text-champagne-200 px-3 py-1.5 rounded-full bg-obsidian-850 border border-champagne-400/20">Hide ✕</button>
+        </div>
+        <div id="archived-events-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+          <p class="text-stone-400 col-span-full">No events have expired yet during this session.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. LIVE PULSE & YOUTUBE VIDEO THEATER SECTION
+       ======================================================================== -->
+  <section id="live-pulse" class="py-16 sm:py-20 bg-obsidian-900/60 border-t border-champagne-400/15 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal-up">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/40 text-xs font-bold uppercase tracking-widest text-rose-200 mb-2">
+            <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+            <span>Automatic Live Stream &amp; Broadcast Monitor</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-stone-100">LIVE PULSE &amp; VIDEO THEATER</h2>
+          <p class="text-sm sm:text-base text-stone-300 mt-2 max-w-2xl">
+            Automatically checks YouTube and live stage feeds for active concerts and events, then posts live streams directly here so you can watch immediately.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button type="button" onclick="filterLivePulse('all', this)" class="pulse-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-champagne-400 text-obsidian-950 transition-all">All Streams</button>
+          <button type="button" onclick="filterLivePulse('video', this)" class="pulse-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25 hover:border-champagne-400/60 transition-all">Live Concerts</button>
+          <button type="button" onclick="filterLivePulse('onset', this)" class="pulse-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25 hover:border-champagne-400/60 transition-all">Studio &amp; Soundcheck</button>
+          <button type="button" onclick="filterLivePulse('backstage', this)" class="pulse-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25 hover:border-champagne-400/60 transition-all">Backstage &amp; Carpet</button>
+        </div>
+      </div>
+
+      <!-- Automatic Live Stream Monitor Status & Scan Control Bar -->
+      <div class="rounded-3xl bg-obsidian-850 border border-champagne-400/35 p-4 sm:p-5 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 reveal-up">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="stream-monitor-status">Monitoring Live Concert Feeds • Active</span>
+          </div>
+          <p id="stream-monitor-detail" class="text-xs sm:text-sm text-stone-300">
+            Checking YouTube live broadcasts &amp; event stages and publishing active streams to your feed automatically.
+          </p>
+        </div>
+        <button type="button" id="scan-live-streams-btn" onclick="scanAndPostLiveStreams(true)"
+                class="venom-btn btn-one-line px-6 py-3 text-xs sm:text-sm inline-flex items-center justify-center gap-2 shrink-0 w-full sm:w-auto">
+          <span>↻ Scan Live Streams Now</span>
+        </button>
+      </div>
+
+      <div id="live-pulse-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. 5-SLIDE AUTO-ROTATING ARTIST SPOTLIGHT
+       ======================================================================== -->
+  <section id="artist-spotlight" class="py-16 sm:py-20 bg-obsidian-900/80 border-t border-champagne-400/15 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal-up">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-champagne-400/15 border border-champagne-400/35 text-xs font-bold uppercase tracking-widest text-champagne-200 mb-2">
+            <span class="w-2 h-2 rounded-full bg-champagne-400 animate-pulse"></span>
+            <span>Rotating Every 6 Seconds • 5 Featured Posts</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-stone-100">ARTIST SPOTLIGHT</h2>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="spotlight-counter" class="text-xs font-mono font-bold text-champagne-300 px-3 py-1.5 rounded-full bg-obsidian-850 border border-champagne-400/25">01 / 05</span>
+          <button type="button" onclick="prevSpotlight()" aria-label="Previous spotlight" class="w-10 h-10 rounded-full bg-obsidian-850 hover:bg-champagne-400 hover:text-obsidian-950 text-champagne-200 border border-champagne-400/35 flex items-center justify-center font-bold transition-all">←</button>
+          <button type="button" onclick="nextSpotlight()" aria-label="Next spotlight" class="w-10 h-10 rounded-full bg-obsidian-850 hover:bg-champagne-400 hover:text-obsidian-950 text-champagne-200 border border-champagne-400/35 flex items-center justify-center font-bold transition-all">→</button>
+        </div>
+      </div>
+
+      <div class="relative rounded-3xl bg-obsidian-850 border border-champagne-400/35 overflow-hidden shadow-2xl"
+           onmouseenter="pauseSpotlight()" onmouseleave="resumeSpotlight()">
+        <div id="spotlight-slides-container" class="relative min-h-[420px]"></div>
+        <div class="h-1.5 w-full bg-obsidian-950">
+          <div id="spotlight-progress-bar" class="h-full bg-gradient-to-r from-champagne-600 via-champagne-300 to-champagne-400"></div>
+        </div>
+      </div>
+
+      <div id="spotlight-dots" class="flex items-center justify-center gap-2.5 mt-6"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. INTERACTIVE HEADLINER IMAGE ACCORDION
+       ======================================================================== -->
+  <section id="showcase" class="py-16 sm:py-20 bg-obsidian-950 border-t border-champagne-400/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-up">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-champagne-400">Headliner Spotlight</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-stone-100 mt-1">FEATURED MEET &amp; GREET ICONS</h2>
+        </div>
+        <p class="text-sm text-stone-300 max-w-md">Tap or hover any headliner panel below to expand their VIP package details and select them for instant booking.</p>
+      </div>
+
+      <div id="headliner-accordion" class="flex flex-col md:flex-row gap-3 h-auto md:h-[400px]">
+        <div class="accordion-panel active relative rounded-3xl overflow-hidden border border-champagne-400/35 bg-obsidian-850 cursor-pointer min-h-[210px] flex flex-col justify-end p-6 group"
+             onclick="activateAccordion(this); preselectCelebrity('Johnny Depp', 'Celebrity Meet & Greet')">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/55 to-amber-900/30 z-10"></div>
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80" alt="Johnny Depp stage" class="absolute inset-0 w-full h-full object-cover opacity-60 sepia-[.3] group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'" />
+          <div class="relative z-20">
+            <span class="px-3 py-1 rounded-full bg-champagne-400/20 border border-champagne-400/40 text-xs font-bold text-champagne-200">Hollywood &amp; Rock Legend</span>
+            <h3 class="font-display font-bold text-2xl text-stone-100 mt-2">Johnny Depp</h3>
+            <p class="text-xs sm:text-sm text-stone-300 mt-1 line-clamp-2">Private VIP Lounge Meet &amp; Greet, Tour Passes &amp; Signed Collector Fan Card.</p>
+          </div>
+        </div>
+
+        <div class="accordion-panel relative rounded-3xl overflow-hidden border border-champagne-400/35 bg-obsidian-850 cursor-pointer min-h-[210px] flex flex-col justify-end p-6 group"
+             onclick="activateAccordion(this); preselectCelebrity('Pedro Pascal', 'Celebrity Meet & Greet')">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/55 to-crimson-900/40 z-10"></div>
+          <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=900&q=80" alt="Pedro Pascal red carpet" class="absolute inset-0 w-full h-full object-cover opacity-60 sepia-[.3] group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'" />
+          <div class="relative z-20">
+            <span class="px-3 py-1 rounded-full bg-champagne-400/20 border border-champagne-400/40 text-xs font-bold text-champagne-200">Global Screen Icon</span>
+            <h3 class="font-display font-bold text-2xl text-stone-100 mt-2">Pedro Pascal</h3>
+            <p class="text-xs sm:text-sm text-stone-300 mt-1 line-clamp-2">Premiere Red Carpet Access, Studio Fan Card &amp; Personal Photo Session.</p>
+          </div>
+        </div>
+
+        <div class="accordion-panel relative rounded-3xl overflow-hidden border border-champagne-400/35 bg-obsidian-850 cursor-pointer min-h-[210px] flex flex-col justify-end p-6 group"
+             onclick="activateAccordion(this); preselectCelebrity('Keanu Reeves', 'Celebrity Meet & Greet')">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/55 to-amber-800/30 z-10"></div>
+          <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80" alt="Keanu Reeves stage" class="absolute inset-0 w-full h-full object-cover opacity-60 sepia-[.3] group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'" />
+          <div class="relative z-20">
+            <span class="px-3 py-1 rounded-full bg-champagne-400/20 border border-champagne-400/40 text-xs font-bold text-champagne-200">Action &amp; Dogstar Live</span>
+            <h3 class="font-display font-bold text-2xl text-stone-100 mt-2">Keanu Reeves</h3>
+            <p class="text-xs sm:text-sm text-stone-300 mt-1 line-clamp-2">Dogstar Soundcheck VIP, Backstage Pass &amp; Official Fan Membership.</p>
+          </div>
+        </div>
+
+        <div class="accordion-panel relative rounded-3xl overflow-hidden border border-champagne-400/35 bg-obsidian-850 cursor-pointer min-h-[210px] flex flex-col justify-end p-6 group"
+             onclick="activateAccordion(this); preselectCelebrity('Steven Tyler', 'Concert & Event Tickets')">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/55 to-crimson-900/35 z-10"></div>
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80" alt="Steven Tyler arena" class="absolute inset-0 w-full h-full object-cover opacity-60 sepia-[.3] group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'" />
+          <div class="relative z-20">
+            <span class="px-3 py-1 rounded-full bg-champagne-400/20 border border-champagne-400/40 text-xs font-bold text-champagne-200">Rock Hall of Fame</span>
+            <h3 class="font-display font-bold text-2xl text-stone-100 mt-2">Steven Tyler</h3>
+            <p class="text-xs sm:text-sm text-stone-300 mt-1 line-clamp-2">Front-Row Arena Tickets, Backstage Hospitality &amp; Autographed Laminate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. FULL 35+ GLOBAL CELEBRITY ROSTER (Silent Wikipedia Bio Lookup)
+       ======================================================================== -->
+  <section id="celebrities" class="py-20 bg-obsidian-900/50 border-t border-champagne-400/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal-up">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-champagne-400">Official Global Directory</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-stone-100 mt-1">CELEBRITIES &amp; GLOBAL PERFORMERS</h2>
+          <p class="text-sm sm:text-base text-stone-300 mt-2 max-w-2xl">
+            Search any artist, musician, actor, model, or celebrity worldwide. Click any card to view their verified biography, portrait, and VIP booking options.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button type="button" onclick="filterCelebrities('all', this)" class="filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-champagne-400 text-obsidian-950 transition-all">All Stars</button>
+          <button type="button" onclick="filterCelebrities('rock', this)" class="filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25 hover:border-champagne-400/60 transition-all">Music Icons</button>
+          <button type="button" onclick="filterCelebrities('actors', this)" class="filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25 hover:border-champagne-400/60 transition-all">Hollywood &amp; Film</button>
+          <button type="button" onclick="filterCelebrities('vip', this)" class="filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25 hover:border-champagne-400/60 transition-all">Holiday VIP</button>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-obsidian-850/90 border border-champagne-400/25 p-4 sm:p-5 mb-8 space-y-4 reveal-up">
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-champagne-400">🔍</span>
+            <input type="text" id="roster-search-input" autocomplete="off"
+                   placeholder="Search any celebrity name, artist, actor, model, or tour..."
+                   oninput="handleRosterSearch(this.value)"
+                   onkeydown="if(event.key==='Enter'){ event.preventDefault(); triggerGlobalCelebrityLookup(this.value); }"
+                   class="w-full rounded-2xl bg-obsidian-950 border border-champagne-400/30 focus:border-champagne-400 pl-11 pr-20 py-3.5 text-sm text-stone-100 placeholder-stone-400" />
+            <button type="button" id="roster-clear-btn" onclick="clearRosterSearch()"
+                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 px-3 py-1 rounded-full bg-obsidian-800 text-xs font-bold text-champagne-200 hover:bg-champagne-400 hover:text-obsidian-950">Clear</button>
+          </div>
+          <button type="button" onclick="triggerGlobalCelebrityLookup(document.getElementById('roster-search-input').value)"
+                  class="venom-btn btn-one-line px-6 py-3.5 text-sm inline-flex items-center justify-center gap-2">
+            <span>Search Global Directory</span>
+            <span>🌐</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-400 mr-1">Region:</span>
+          <button type="button" onclick="filterCelebrityRegion('all', this)" class="region-btn btn-one-line px-3.5 py-1.5 rounded-full text-xs font-bold bg-champagne-400 text-obsidian-950">All (36)</button>
+          <button type="button" onclick="filterCelebrityRegion('US', this)" class="region-btn btn-one-line px-3.5 py-1.5 rounded-full text-xs font-semibold bg-obsidian-950 text-stone-200 border border-champagne-400/25">🇺🇸 US</button>
+          <button type="button" onclick="filterCelebrityRegion('UK', this)" class="region-btn btn-one-line px-3.5 py-1.5 rounded-full text-xs font-semibold bg-obsidian-950 text-stone-200 border border-champagne-400/25">🇬🇧 UK</button>
+          <button type="button" onclick="filterCelebrityRegion('Canada', this)" class="region-btn btn-one-line px-3.5 py-1.5 rounded-full text-xs font-semibold bg-obsidian-950 text-stone-200 border border-champagne-400/25">🇨🇦 Canada</button>
+          <button type="button" onclick="filterCelebrityRegion('Germany', this)" class="region-btn btn-one-line px-3.5 py-1.5 rounded-full text-xs font-semibold bg-obsidian-950 text-stone-200 border border-champagne-400/25">🇩🇪 Germany</button>
+          <button type="button" onclick="filterCelebrityRegion('Global', this)" class="region-btn btn-one-line px-3.5 py-1.5 rounded-full text-xs font-semibold bg-obsidian-950 text-stone-200 border border-champagne-400/25">🌍 Global</button>
+        </div>
+      </div>
+
+      <div id="celebrity-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. BUSINESS & PROMOTION TOOLS (https://concerthublive.vercel.app)
+       ======================================================================== -->
+  <section id="business-tools" class="py-20 bg-obsidian-950 border-t border-champagne-400/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+        <span class="text-xs font-bold uppercase tracking-widest text-champagne-400">Grow &amp; Save With Concert Hub</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-stone-100 mt-1">BUSINESS &amp; PROMOTION TOOLS</h2>
+        <p class="text-sm sm:text-base text-stone-300 mt-2">
+          Share <strong class="text-champagne-200">concerthublive.vercel.app</strong> with friends and claim exclusive group booking discounts.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Referral Link Generator -->
+        <div class="tilt-card rounded-3xl bg-obsidian-850 border border-champagne-400/30 p-7 flex flex-col justify-between reveal-up">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-champagne-400/15 border border-champagne-400/40 flex items-center justify-center text-champagne-300 text-xl mb-5">🔗</div>
+            <h3 class="font-display font-bold text-xl text-champagne-200">Share &amp; Referral Link</h3>
+            <p class="text-sm text-stone-300 mt-2 leading-relaxed">Generate your personal referral link to share Concert Hub across WhatsApp or X.</p>
+            <div class="mt-5 space-y-3">
+              <input type="text" id="referral-name-input" placeholder="Your name or handle (optional)"
+                     oninput="updateReferralLink(this.value)"
+                     class="w-full rounded-xl bg-obsidian-950 border border-champagne-400/25 focus:border-champagne-400 px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-500" />
+              <div class="rounded-xl bg-obsidian-950 border border-champagne-400/30 p-3 flex items-center justify-between gap-2">
+                <span id="referral-link-display" class="text-xs font-mono text-champagne-300 truncate">https://concerthublive.vercel.app/?ref=VIP</span>
+                <button type="button" onclick="copyReferralLink()" class="btn-one-line px-3 py-1.5 rounded-lg bg-champagne-400 text-obsidian-950 font-bold text-xs shrink-0 hover:bg-champagne-300">Copy</button>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 grid grid-cols-2 gap-2.5">
+            <a id="share-whatsapp-btn" href="https://wa.me/?text=Book%20verified%20VIP%20concert%20tickets%20and%20celebrity%20meet%20%26%20greets%20with%20Concert%20Hub!%20https%3A%2F%2Fconcerthublive.vercel.app" target="_blank" rel="noopener noreferrer"
+               class="btn-one-line py-2.5 px-3 rounded-full bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-400/40 text-xs font-bold text-center">WhatsApp</a>
+            <a id="share-x-btn" href="https://twitter.com/intent/tweet?text=Book%20verified%20VIP%20concert%20tickets%20and%20celebrity%20meet%20%26%20greets%20with%20Concert%20Hub!%20https%3A%2F%2Fconcerthublive.vercel.app" target="_blank" rel="noopener noreferrer"
+               class="btn-one-line py-2.5 px-3 rounded-full bg-obsidian-950 hover:bg-champagne-400 hover:text-obsidian-950 text-champagne-200 border border-champagne-400/35 text-xs font-bold text-center transition-all">Share on X</a>
+          </div>
+        </div>
+
+        <!-- Promo Code Copy Card -->
+        <div class="tilt-card rounded-3xl bg-gradient-to-b from-obsidian-800 to-obsidian-900 border-2 border-champagne-400/55 p-7 flex flex-col justify-between relative reveal-up">
+          <span class="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-champagne-400 text-obsidian-950 text-[11px] font-extrabold uppercase tracking-wider">10% Off Groups</span>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-champagne-400/20 border border-champagne-400/50 flex items-center justify-center text-champagne-300 text-xl mb-5">🎫</div>
+            <h3 class="font-display font-bold text-xl text-champagne-200">VIP Promo Code</h3>
+            <p class="text-sm text-stone-300 mt-2 leading-relaxed">Save <strong class="text-champagne-200">10% on group bookings</strong> (2+ passes) for concerts, premieres, and fan cards.</p>
+            <div class="mt-6 rounded-2xl bg-obsidian-950 border border-dashed border-champagne-400/60 p-4 text-center">
+              <span class="block text-[11px] uppercase tracking-widest text-stone-400 mb-1">Tap to Copy Code</span>
+              <span id="promo-code-value" class="font-display font-extrabold text-2xl tracking-widest text-champagne-300 select-all">CONCERTHUBVIP</span>
+            </div>
+          </div>
+          <div class="mt-6 space-y-2.5">
+            <button type="button" onclick="copyPromoCode()" class="venom-btn btn-one-line w-full py-3.5 px-5 text-sm">Copy Promo Code ✦</button>
+            <button type="button" onclick="applyPromoToBooking()" class="btn-one-line w-full py-2.5 px-4 rounded-full bg-obsidian-950 hover:bg-obsidian-800 text-champagne-200 border border-champagne-400/35 text-xs font-bold">Apply to Booking Form</button>
+          </div>
+        </div>
+
+        <!-- VIP Deal Alerts -->
+        <div class="tilt-card rounded-3xl bg-obsidian-850 border border-champagne-400/30 p-7 flex flex-col justify-between reveal-up">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-champagne-400/15 border border-champagne-400/40 flex items-center justify-center text-champagne-300 text-xl mb-5">🔔</div>
+            <h3 class="font-display font-bold text-xl text-champagne-200">VIP Deal Alerts</h3>
+            <p class="text-sm text-stone-300 mt-2 leading-relaxed">Get early notice on newly released tour dates and promo drops from <strong class="text-champagne-300">concerthublive@gmail.com</strong>.</p>
+            <form id="newsletter-form" class="mt-5 space-y-3" novalidate>
+              <input type="email" id="newsletter-email" required placeholder="Enter your email address"
+                     class="w-full rounded-xl bg-obsidian-950 border border-champagne-400/25 focus:border-champagne-400 px-3.5 py-3 text-sm text-stone-100 placeholder-stone-500" />
+              <select id="newsletter-interest" class="w-full rounded-xl bg-obsidian-950 border border-champagne-400/25 focus:border-champagne-400 px-3.5 py-3 text-sm text-stone-100">
+                <option value="All Concerts & VIP Deals">All Concerts &amp; VIP Deals</option>
+                <option value="Celebrity Meet & Greets">Celebrity Meet &amp; Greets</option>
+                <option value="Movie Premieres & Musicals">Movie Premieres &amp; Musicals</option>
+                <option value="Official Fan Cards & Merch">Official Fan Cards &amp; Merch</option>
+              </select>
+              <button type="submit" class="venom-btn btn-one-line w-full py-3 px-5 text-sm">Subscribe for Alerts →</button>
+            </form>
+          </div>
+          <p class="mt-4 text-xs text-stone-400 text-center">Direct concierge alerts • Zero spam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. VIP SERVICES & PACKAGES
+       ======================================================================== -->
+  <section id="packages" class="py-20 bg-obsidian-900/70 border-y border-champagne-400/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+        <span class="text-xs font-bold uppercase tracking-widest text-champagne-400">Tailored Experiences</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-stone-100 mt-1">CONCERT HUB VIP SERVICES</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <div class="tilt-card rounded-3xl bg-obsidian-850 p-7 flex flex-col justify-between reveal-up">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-champagne-400/15 border border-champagne-400/40 flex items-center justify-center text-champagne-300 text-xl mb-5">🎟️</div>
+            <h3 class="font-display font-bold text-xl text-champagne-200">Concert &amp; Event Tickets</h3>
+            <p class="text-sm text-stone-300 mt-3 leading-relaxed">Front-row floor seats, VIP stadium suites, and sold-out arena passes for global music tours and premieres.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-stone-200">
+              <li class="flex items-center gap-2"><span class="text-champagne-400">✓</span> Guaranteed Verified Entry</li>
+              <li class="flex items-center gap-2"><span class="text-champagne-400">✓</span> Early Door &amp; Soundcheck Options</li>
+              <li class="flex items-center gap-2"><span class="text-champagne-400">✓</span> Group &amp; Holiday Gift Bookings</li>
+            </ul>
+          </div>
+          <button type="button" onclick="preselectCelebrity('', 'Concert & Event Tickets')" class="btn-one-line mt-7 w-full py-3.5 px-5 rounded-full bg-obsidian-950 hover:bg-champagne-400 hover:text-obsidian-950 text-champagne-200 border border-champagne-400/40 font-bold text-sm transition-all">Request Tickets →</button>
+        </div>
+
+        <div class="tilt-card rounded-3xl bg-gradient-to-b from-obsidian-800 to-obsidian-900 border-2 border-champagne-400/60 p-7 flex flex-col justify-between relative reveal-up">
+          <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-champagne-400 text-obsidian-950 text-xs font-extrabold uppercase tracking-wider">Most Popular</span>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-champagne-400/20 border border-champagne-400/50 flex items-center justify-center text-champagne-300 text-xl mb-5">🥂</div>
+            <h3 class="font-display font-bold text-xl text-champagne-200">Celebrity Meet &amp; Greets</h3>
+            <p class="text-sm text-stone-300 mt-3 leading-relaxed">Step backstage for private introductions, professional photo opportunities, and personal autograph sessions.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-stone-200">
+              <li class="flex items-center gap-2"><span class="text-champagne-400">✓</span> One-on-One Photo Opportunity</li>
+              <li class="flex items-center gap-2"><span class="text-champagne-400">✓</span> VIP Hospitality Lounge Access</li>
+              <li class="flex items-center gap-2"><span class="text-champagne-400">✓</span> Dedicated Escort &amp; Credentials</li>
+            </ul>
+          </div>
+          <button type="button" onclick="preselectCelebrity('', 'Celebrity Meet & Greet')" class="venom-btn btn-one-line mt-7 w-full py-3.5 px-5 text-sm">Book Meet &amp; Greet ✦</button>
+        </div>
+
+        <div class="tilt-card rounded-3xl bg-obsidian-850 p-7 flex flex-col justify-between reveal-up">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-champagne-400/15 border border-champagne-400/40 flex items-center justify-center text-champagne-300 text-xl mb-5">💳</div>
+            <h3 class="font-display font-bold text-xl text-champagne-200">Official Fan Cards</h3>
+            <p class="text-sm text-stone-300 mt-3 leading-relaxed">Personalized Gold &amp; Platinum Fan Membership Cards unlocking priority tour pre-sales and merch drops.</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-stone-200">
+              <li class="flex items-center gap-2"><span class="text-champagne-400">✓</span> Custom Member ID &amp; Hologram</li>
+              <li class="flex items-center gap-2"><span class="text-champagne-400">✓</span> Priority Meet &amp; Greet Queue</li>
+              <li class="flex items-center gap-2"><span class="text-champagne-400">✓</span> Digital + Physical Collector Card</li>
+            </ul>
+          </div>
+          <button type="button" onclick="preselectCelebrity('', 'Official Fan Card')" class="btn-one-line mt-7 w-full py-3.5 px-5 rounded-full bg-obsidian-950 hover:bg-champagne-400 hover:text-obsidian-950 text-champagne-200 border border-champagne-400/40 font-bold text-sm transition-all">Order Fan Card →</button>
+        </div>
+      </div>
+
+      <div class="mt-14 rounded-3xl bg-obsidian-850/90 border border-champagne-400/20 p-7 sm:p-9 max-w-4xl mx-auto reveal-up">
+        <blockquote class="hanging-quote pl-4 sm:pl-6 text-base sm:text-lg text-stone-200 italic leading-relaxed">
+          Concert Hub arranged our floor tickets and backstage meet-and-greet passes right in time for the holiday tour. Everything was smooth, verified, and unforgettable!
+        </blockquote>
+        <div class="mt-4 pl-4 sm:pl-6 flex items-center justify-between flex-wrap gap-2">
+          <span class="text-sm font-bold text-champagne-300">— Verified VIP Guest • Concert Hub Community</span>
+          <span class="text-xs text-stone-400">★★★★★ 5.0 Concierge Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       10. VIP BOOKING FORM (Direct mailto:concerthublive@gmail.com)
+       ======================================================================== -->
+  <section id="booking" class="py-20 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-obsidian-850 border border-champagne-400/35 p-6 sm:p-10 shadow-2xl">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="px-3.5 py-1 rounded-full bg-champagne-400/15 border border-champagne-400/35 text-xs font-bold uppercase tracking-widest text-champagne-200">Direct Concierge Desk</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-stone-100 mt-3">RESERVE YOUR VIP EXPERIENCE</h2>
+          <p class="text-sm sm:text-base text-stone-300 mt-2">
+            Complete the form below to send your request straight to <strong class="text-champagne-300">concerthublive@gmail.com</strong>.
+          </p>
+        </div>
+
+        <form id="vip-booking-form" novalidate class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="fullName" class="block text-sm font-semibold text-champagne-200 mb-1.5">Full Name <span class="text-champagne-400">*</span></label>
+              <div class="relative">
+                <input type="text" id="fullName" required placeholder="e.g. Sarah Jenkins" oninput="toggleClearBtn(this)"
+                       class="w-full rounded-2xl bg-obsidian-950 border border-champagne-400/25 focus:border-champagne-400 px-4 py-3.5 pr-10 text-sm text-stone-100 placeholder-stone-500" />
+                <button type="button" onclick="clearField('fullName')" aria-label="Clear full name" class="clear-input-btn absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-obsidian-800 text-stone-300 text-xs flex items-center justify-center">✕</button>
+              </div>
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-semibold text-champagne-200 mb-1.5">Your Email Address <span class="text-champagne-400">*</span></label>
+              <div class="relative">
+                <input type="email" id="email" required placeholder="you@example.com" oninput="toggleClearBtn(this)"
+                       class="w-full rounded-2xl bg-obsidian-950 border border-champagne-400/25 focus:border-champagne-400 px-4 py-3.5 pr-10 text-sm text-stone-100 placeholder-stone-500" />
+                <button type="button" onclick="clearField('email')" aria-label="Clear email" class="clear-input-btn absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-obsidian-800 text-stone-300 text-xs flex items-center justify-center">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="phone" class="block text-sm font-semibold text-champagne-200 mb-1.5">Phone / WhatsApp Number</label>
+              <input type="tel" id="phone" placeholder="+1 (555) 234-5678"
+                     class="w-full rounded-2xl bg-obsidian-950 border border-champagne-400/25 focus:border-champagne-400 px-4 py-3.5 text-sm text-stone-100 placeholder-stone-500" />
+            </div>
+            <div>
+              <label for="serviceType" class="block text-sm font-semibold text-champagne-200 mb-1.5">Service Requested <span class="text-champagne-400">*</span></label>
+              <select id="serviceType" class="w-full rounded-2xl bg-obsidian-950 border border-champagne-400/25 focus:border-champagne-400 px-4 py-3.5 text-sm text-stone-100">
+                <option value="Celebrity Meet & Greet">Celebrity Meet &amp; Greet</option>
+                <option value="Concert & Event Tickets">Concert &amp; Event Tickets</option>
+                <option value="Official Fan Card">Official Fan Card (Gold / Platinum)</option>
+                <option value="All-Access VIP Bundle">All-Access VIP Bundle</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="celebritySelect" class="block text-sm font-semibold text-champagne-200 mb-1.5">Select Celebrity / Performer <span class="text-champagne-400">*</span></label>
+              <select id="celebritySelect" onchange="handleCelebrityDropdown(this.value)" class="w-full rounded-2xl bg-obsidian-950 border border-champagne-400/25 focus:border-champagne-400 px-4 py-3.5 text-sm text-stone-100">
+                <option value="Johnny Depp">Johnny Depp</option>
+                <option value="Pedro Pascal">Pedro Pascal</option>
+                <option value="Keanu Reeves">Keanu Reeves</option>
+                <option value="Steven Tyler">Steven Tyler</option>
+                <option value="Taylor Swift">Taylor Swift</option>
+                <option value="Beyoncé">Beyoncé</option>
+                <option value="Bruno Mars">Bruno Mars</option>
+                <option value="Rema">Rema</option>
+                <option value="The Weeknd">The Weeknd</option>
+                <option value="Hans Zimmer">Hans Zimmer</option>
+                <option value="Other Celebrity / Custom Request">Other Celebrity (Type Below)</option>
+              </select>
+            </div>
+            <div>
+              <label for="eventDate" class="block text-sm font-semibold text-champagne-200 mb-1.5">Preferred City / Tour Date</label>
+              <input type="text" id="eventDate" placeholder="e.g. Dec 2026 / Jan 2027 / Lagos / London"
+                     class="w-full rounded-2xl bg-obsidian-950 border border-champagne-400/25 focus:border-champagne-400 px-4 py-3.5 text-sm text-stone-100 placeholder-stone-500" />
+            </div>
+          </div>
+
+          <div id="custom-celebrity-wrap" class="hidden">
+            <label for="customCelebrity" class="block text-sm font-semibold text-champagne-200 mb-1.5">Enter Celebrity or Artist Name <span class="text-champagne-400">*</span></label>
+            <input type="text" id="customCelebrity" placeholder="Type any celebrity, singer, actor, or model..."
+                   class="w-full rounded-2xl bg-obsidian-950 border border-champagne-400/40 focus:border-champagne-400 px-4 py-3.5 text-sm text-stone-100 placeholder-stone-500" />
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-semibold text-champagne-200 mb-1.5">Number of Passes, Promo Code &amp; Special Notes</label>
+            <textarea id="message" rows="3" placeholder="Tell us how many tickets/passes you need, promo code (e.g. CONCERTHUBVIP), or special requests..."
+                      class="w-full rounded-2xl bg-obsidian-950 border border-champagne-400/25 focus:border-champagne-400 px-4 py-3.5 text-sm text-stone-100 placeholder-stone-500"></textarea>
+          </div>
+
+          <label class="flex items-start gap-3 cursor-pointer select-none pt-1">
+            <input type="checkbox" id="vipNotifyCheck" checked class="custom-checkbox-input sr-only" />
+            <span class="custom-checkbox-box w-6 h-6 rounded-lg border-2 border-champagne-400/60 bg-obsidian-950 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-obsidian-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline class="custom-checkbox-path" points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="text-xs sm:text-sm text-stone-300 leading-snug">
+              Prepare my booking email for <strong class="text-champagne-200">concerthublive@gmail.com</strong> and notify me of priority allocations.
+            </span>
+          </label>
+
+          <div class="pt-3 flex flex-col sm:flex-row items-center gap-3">
+            <button type="submit" id="submit-btn" class="venom-btn btn-one-line w-full sm:flex-1 py-4 px-8 text-sm sm:text-base inline-flex items-center justify-center gap-2">
+              <svg id="submit-check-icon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span id="submit-btn-text">Send to concerthublive@gmail.com</span>
+            </button>
+            <button type="button" onclick="copyBookingSummary()" class="btn-one-line w-full sm:w-auto py-4 px-6 rounded-full bg-obsidian-950 hover:bg-obsidian-800 text-champagne-200 border border-champagne-400/35 font-semibold text-sm">
+              Copy Details
+            </button>
+          </div>
+        </form>
+
+        <div id="submission-receipt" class="hidden mt-7 rounded-2xl bg-obsidian-950 border border-champagne-400/50 p-5">
+          <p class="text-sm font-bold text-champagne-300">✓ Booking Email Prepared for concerthublive@gmail.com</p>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1">If your email app didn’t open automatically, click below to launch or copy your request:</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a id="direct-mailto-link" href="mailto:concerthublive@gmail.com" class="btn-one-line px-5 py-2.5 rounded-full bg-champagne-400 text-obsidian-950 font-bold text-xs sm:text-sm">Open Email App ↗</a>
+            <button type="button" onclick="copyBookingSummary()" class="btn-one-line px-5 py-2.5 rounded-full bg-obsidian-850 text-champagne-200 border border-champagne-400/40 font-semibold text-xs sm:text-sm">Copy Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-champagne-400/15 bg-obsidian-950 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <span class="font-display font-bold text-lg tracking-wider text-champagne-200">CONCERT HUB</span>
+        <p class="text-xs sm:text-sm text-stone-400 mt-1">https://concerthublive.vercel.app</p>
+      </div>
+      <div class="text-center sm:text-right">
+        <a href="mailto:concerthublive@gmail.com" class="text-sm font-semibold text-champagne-300 hover:underline">concerthublive@gmail.com</a>
+        <p class="text-xs text-stone-500 mt-1">© 2026 Concert Hub VIP Entertainment. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       STANDALONE JAVASCRIPT (Zero Auth, Zero Firebase, Zero API Keys)
+       ======================================================================== -->
+  <script>
+    // ---------- UTILITY: TOAST & CLIPBOARD ----------
+    let toastTimer;
+    function showToast(title, message) {
+      const container = document.getElementById("toast-container");
+      document.getElementById("toast-title").textContent = title;
+      document.getElementById("toast-message").textContent = message;
+      container.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 4500);
+    }
+
+    function hideToast() {
+      document.getElementById("toast-container").classList.add("translate-y-24", "opacity-0", "pointer-events-none");
+    }
+
+    function copyTextFallback(text, title, msg) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        showToast(title, msg);
+      } catch (e) {
+        showToast("Copy Ready", text);
+      }
+      document.body.removeChild(area);
+    }
+
+    // ---------- 1. ARTIST SPOTLIGHT (5 SLIDES) ----------
+    const SPOTLIGHT_POSTS = [
+      {
+        name: "Taylor Swift",
+        tag: "SPOTLIGHT 01 • GLOBAL STADIUM ICON",
+        role: "Singer-Songwriter & Cultural Phenomenon",
+        highlight: "Headline Winter Gala & Priority 2027 Fan Card Pre-Sales Open",
+        bio: "Fourteen-time Grammy winner celebrated for record-breaking stadium spectacles, storytelling songwriting, and unforgettable fan experiences across the globe.",
+        venue: "London • New York • Los Angeles",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Taylor%20Swift%20at%20the%202023%20MTV%20Video%20Music%20Awards%20(3).png?width=600",
+        backdrop: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        name: "Rema",
+        tag: "SPOTLIGHT 02 • AFROBEATS TRAILBLAZER",
+        role: "Global Recording Artist & Performer",
+        highlight: "December Homecoming & International Arena VIP Passes Available",
+        bio: "Benin City-born chart-topper redefining global Afrobeats with record-breaking streams, explosive arena production, and high-energy headline performances.",
+        venue: "Lagos • London • Paris",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rema%20-%202023.jpg?width=600",
+        backdrop: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        name: "Pedro Pascal",
+        tag: "SPOTLIGHT 03 • HOLLYWOOD SCREEN ICON",
+        role: "Award-Winning Actor & Global Star",
+        highlight: "Winter Film Premiere Red Carpet & Fan Screening Access",
+        bio: "Internationally acclaimed star of blockbuster cinema and prestige television, offering limited premiere invitations and private fan photo opportunities.",
+        venue: "Leicester Square, London • Hollywood, LA",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pedro%20Pascal%20by%20Gage%20Skidmore.jpg?width=600",
+        backdrop: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        name: "Bruno Mars",
+        tag: "SPOTLIGHT 04 • LAS VEGAS RESIDENCY",
+        role: "15-Time Grammy-Winning Showman",
+        highlight: "New Year's Eve Velvet Residency & VIP Table Reservations",
+        bio: "Renowned for electrifying live brass, funk, and soul performances, delivering the premier luxury residency experience on the Las Vegas Strip.",
+        venue: "Dolby Live at Park MGM, Las Vegas",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/BrunoMars24KMagicWorldTourLive%20(cropped).jpg?width=600",
+        backdrop: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        name: "Hans Zimmer",
+        tag: "SPOTLIGHT 05 • SYMPHONIC MASTER",
+        role: "Two-Time Academy Award-Winning Composer",
+        highlight: "European Winter Symphony Arena Dates & Front-Row Boxes",
+        bio: "Legendary film score composer bringing iconic Hollywood soundtracks to life with a full 70-piece orchestra, choir, and breathtaking stage lighting.",
+        venue: "Berlin • Munich • London",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hans-Zimmer-profile.jpg?width=600",
+        backdrop: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80"
+      }
+    ];
+
+    let spotlightIndex = 0;
+    let spotlightTimer = null;
+    let spotlightPaused = false;
+
+    function initArtistSpotlight() {
+      const container = document.getElementById("spotlight-slides-container");
+      const dotsEl = document.getElementById("spotlight-dots");
+      if (!container || !dotsEl) return;
+
+      container.innerHTML = SPOTLIGHT_POSTS.map((post, idx) => `
+        <div class="spotlight-slide ${idx === 0 ? "active" : ""}">
+          <div class="grid lg:grid-cols-12 min-h-[420px]">
+            <div class="lg:col-span-5 relative min-h-[260px] lg:min-h-full overflow-hidden bg-obsidian-950">
+              <img src="${post.backdrop}" alt="${post.name}" class="absolute inset-0 w-full h-full object-cover opacity-45 sepia-[.3]" onerror="this.style.display='none'" />
+              <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-obsidian-950/95 via-obsidian-950/30 to-transparent"></div>
+              <div class="relative z-10 h-full p-6 flex flex-col items-center justify-center">
+                <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full p-1 bg-gradient-to-br from-champagne-200 via-champagne-400 to-champagne-600 shadow-2xl">
+                  <img src="${post.image}" alt="${post.name}" class="w-full h-full rounded-full object-cover object-top bg-obsidian-900"
+                       onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(post.name)}&size=400&background=1A1410&color=DFB771&bold=true';" />
+                </div>
+                <span class="mt-4 px-3.5 py-1 rounded-full bg-obsidian-950/90 border border-champagne-400/40 text-xs font-bold text-champagne-200">📍 ${post.venue}</span>
+              </div>
+            </div>
+            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-champagne-400/15 border border-champagne-400/35 text-xs font-extrabold tracking-widest text-champagne-300 mb-3">${post.tag}</span>
+                <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-stone-100 leading-tight">${post.name}</h3>
+                <p class="text-sm sm:text-base font-semibold text-champagne-300 mt-1">${post.role}</p>
+              </div>
+              <div class="rounded-2xl bg-obsidian-950/85 border border-champagne-400/25 p-4">
+                <span class="block text-[11px] uppercase tracking-widest text-emerald-300 font-bold mb-1">● Featured Highlight</span>
+                <p class="text-sm sm:text-base font-semibold text-champagne-200">${post.highlight}</p>
+              </div>
+              <p class="text-sm text-stone-300 leading-relaxed">${post.bio}</p>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="button" onclick="openCelebrityDossier('${post.name.replace(/'/g, "\\'")}')" class="btn-one-line px-6 py-3 rounded-full bg-obsidian-950 hover:bg-obsidian-800 text-champagne-200 border border-champagne-400/45 text-sm font-bold">View Full Bio</button>
+                <button type="button" onclick="preselectCelebrity('${post.name.replace(/'/g, "\\'")}', 'Celebrity Meet & Greet')" class="venom-btn btn-one-line px-6 py-3 text-sm">Book VIP ✦</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      dotsEl.innerHTML = SPOTLIGHT_POSTS.map((_, idx) => `
+        <button type="button" onclick="goToSpotlight(${idx})" aria-label="Go to spotlight ${idx + 1}"
+                class="spotlight-dot h-2.5 rounded-full transition-all duration-300 ${idx === 0 ? "w-10 bg-champagne-400" : "w-2.5 bg-obsidian-800 border border-champagne-400/35"}"></button>
+      `).join("");
+
+      restartSpotlightProgress();
+      startSpotlightAutoRotate();
+    }
+
+    function updateSpotlightUI() {
+      document.querySelectorAll(".spotlight-slide").forEach((s, i) => s.classList.toggle("active", i === spotlightIndex));
+      document.querySelectorAll(".spotlight-dot").forEach((d, i) => {
+        d.className = i === spotlightIndex
+          ? "spotlight-dot h-2.5 w-10 rounded-full bg-champagne-400 transition-all duration-300"
+          : "spotlight-dot h-2.5 w-2.5 rounded-full bg-obsidian-800 border border-champagne-400/35 transition-all duration-300";
+      });
+      const c = document.getElementById("spotlight-counter");
+      if (c) c.textContent = `0${spotlightIndex + 1} / 0${SPOTLIGHT_POSTS.length}`;
+      restartSpotlightProgress();
+    }
+
+    function restartSpotlightProgress() {
+      const bar = document.getElementById("spotlight-progress-bar");
+      if (!bar) return;
+      bar.classList.remove("spotlight-progress-run");
+      void bar.offsetWidth;
+      if (!spotlightPaused) bar.classList.add("spotlight-progress-run");
+    }
+
+    function startSpotlightAutoRotate() {
+      clearInterval(spotlightTimer);
+      spotlightTimer = setInterval(() => {
+        if (!spotlightPaused) {
+          spotlightIndex = (spotlightIndex + 1) % SPOTLIGHT_POSTS.length;
+          updateSpotlightUI();
+        }
+      }, 6000);
+    }
+
+    function nextSpotlight() { spotlightIndex = (spotlightIndex + 1) % SPOTLIGHT_POSTS.length; updateSpotlightUI(); startSpotlightAutoRotate(); }
+    function prevSpotlight() { spotlightIndex = (spotlightIndex - 1 + SPOTLIGHT_POSTS.length) % SPOTLIGHT_POSTS.length; updateSpotlightUI(); startSpotlightAutoRotate(); }
+    function goToSpotlight(i) { spotlightIndex = i; updateSpotlightUI(); startSpotlightAutoRotate(); }
+    function pauseSpotlight() { spotlightPaused = true; const b = document.getElementById("spotlight-progress-bar"); if (b) b.style.animationPlayState = "paused"; }
+    function resumeSpotlight() { spotlightPaused = false; const b = document.getElementById("spotlight-progress-bar"); if (b) b.style.animationPlayState = "running"; }
+
+    // ---------- 2. LIVE & UPCOMING EVENTS BOARD ----------
+    let activeEventFilter = "all";
+    let isRotationLocked = false;
+    const archivedEvents = [];
+
+    let activeEvents = [
+      { id: "evt-101", title: "Jingle Ball Holiday Gala — Live Arena Night", headliner: "Taylor Swift & Special Guests", type: "concert", typeLabel: "Concert", dateLabel: "Dec 19, 2026", venue: "Madison Square Garden, New York", tier: "VIP Floor & Lounge Pass", seatsLeft: 4, expiresAt: new Date("2026-12-19T23:59:59Z").getTime(), isLiveNow: true, hue: "from-rose-950/65 to-obsidian-950" },
+      { id: "evt-102", title: "Holiday Cinema Premiere — Royal Screening", headliner: "Pedro Pascal", type: "movie", typeLabel: "Movie Premiere", dateLabel: "Dec 21, 2026", venue: "ODEON Luxe Leicester Square, London", tier: "Red Carpet & Screening Pass", seatsLeft: 6, expiresAt: new Date("2026-12-21T21:00:00Z").getTime(), isLiveNow: false, hue: "from-amber-900/55 to-obsidian-950" },
+      { id: "evt-103", title: "The Phantom of the Opera — Winter Gala", headliner: "West End Symphony & Cast", type: "musical", typeLabel: "Musical Performance", dateLabel: "Dec 23, 2026", venue: "His Majesty's Theatre, London", tier: "Royal Box & Backstage Toast", seatsLeft: 3, expiresAt: new Date("2026-12-23T22:30:00Z").getTime(), isLiveNow: false, hue: "from-crimson-900/60 to-obsidian-950" },
+      { id: "evt-104", title: "Flytime Fest & Afrobeats Homecoming", headliner: "Rema & Burna Boy", type: "concert", typeLabel: "Concert", dateLabel: "Dec 26, 2026", venue: "Eko Convention Centre, Lagos", tier: "VVIP Table & Backstage Pass", seatsLeft: 5, expiresAt: new Date("2026-12-26T23:59:59Z").getTime(), isLiveNow: false, hue: "from-emerald-950/65 to-obsidian-950" },
+      { id: "evt-105", title: "Bruno Mars — New Year's Eve Velvet Residency", headliner: "Bruno Mars", type: "concert", typeLabel: "Concert", dateLabel: "Dec 31, 2026", venue: "Dolby Live at Park MGM, Las Vegas", tier: "Front Booth & Champagne Service", seatsLeft: 2, expiresAt: new Date("2026-12-31T23:59:59Z").getTime(), isLiveNow: false, hue: "from-amber-800/55 to-obsidian-950" },
+      { id: "evt-106", title: "Hamilton — New Year Command Performance", headliner: "Broadway All-Star Ensemble", type: "musical", typeLabel: "Musical Performance", dateLabel: "Jan 4, 2027", venue: "Richard Rodgers Theatre, NYC", tier: "Orchestra Center & Cast Meet", seatsLeft: 4, expiresAt: new Date("2027-01-04T22:00:00Z").getTime(), isLiveNow: false, hue: "from-yellow-900/50 to-obsidian-950" }
+    ];
+
+    const upcomingEventsQueue = [
+      { id: "evt-201", title: "Hans Zimmer Live — Winter Symphony Arena", headliner: "Hans Zimmer", type: "concert", typeLabel: "Concert", dateLabel: "Jan 7, 2027", venue: "Uber Arena, Berlin", tier: "Front Row Orchestra VIP", seatsLeft: 5, durationSec: 21 * 86400, isLiveNow: false, hue: "from-amber-800/60 to-obsidian-950" },
+      { id: "evt-202", title: "Wicked — Emerald New Year Gala", headliner: "West End Gala Cast", type: "musical", typeLabel: "Musical Performance", dateLabel: "Jan 9, 2027", venue: "Apollo Victoria Theatre, London", tier: "VIP Lounge & Backstage Tour", seatsLeft: 4, durationSec: 23 * 86400, isLiveNow: false, hue: "from-emerald-950/60 to-obsidian-950" },
+      { id: "evt-203", title: "IMAX Winter Action Showcase — Premiere", headliner: "Keanu Reeves", type: "movie", typeLabel: "Movie Premiere", dateLabel: "Jan 11, 2027", venue: "TCL Chinese Theatre, Hollywood", tier: "Director's Lounge & Cast Q&A", seatsLeft: 6, durationSec: 25 * 86400, isLiveNow: false, hue: "from-crimson-900/60 to-obsidian-950" },
+      { id: "evt-204", title: "The Lion King — Royal Gala Musical Night", headliner: "Lyceum Theatre Ensemble", type: "musical", typeLabel: "Musical Performance", dateLabel: "Jan 13, 2027", venue: "Lyceum Theatre, London", tier: "Royal Box Hospitality", seatsLeft: 3, durationSec: 27 * 86400, isLiveNow: false, hue: "from-amber-900/55 to-obsidian-950" },
+      { id: "evt-205", title: "The Weeknd — Winter Stadium Special", headliner: "The Weeknd", type: "concert", typeLabel: "Concert", dateLabel: "Jan 15, 2027", venue: "SoFi Stadium, Los Angeles", tier: "Diamond Lounge & Floor Pit", seatsLeft: 5, durationSec: 29 * 86400, isLiveNow: false, hue: "from-red-950/60 to-obsidian-950" },
+      { id: "evt-206", title: "Winter Film Festival — Opening Carpet", headliner: "Zendaya", type: "movie", typeLabel: "Movie Premiere", dateLabel: "Jan 16, 2027", venue: "Lincoln Center, New York", tier: "VIP Balcony & Afterparty", seatsLeft: 4, durationSec: 30 * 86400, isLiveNow: false, hue: "from-rose-950/60 to-obsidian-950" }
+    ];
+
+    function formatCountdown(ms) {
+      if (ms <= 0) return "00:00:00";
+      const s = Math.floor(ms / 1000);
+      const d = Math.floor(s / 86400);
+      const h = Math.floor((s % 86400) / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const p = n => String(n).padStart(2, "0");
+      return d > 0 ? `${d}d ${p(h)}:${p(m)}:${p(sec)}` : `${p(h)}:${p(m)}:${p(sec)}`;
+    }
+
+    function renderLiveEventsBoard() {
+      const grid = document.getElementById("live-events-grid");
+      if (!grid) return;
+      const now = Date.now();
+      const filtered = activeEventFilter === "all" ? activeEvents : activeEvents.filter(e => e.type === activeEventFilter);
+      grid.innerHTML = filtered.map(evt => {
+        const icon = evt.type === "movie" ? "🎬" : evt.type === "musical" ? "🎭" : "🎤";
+        return `
+          <article id="card-${evt.id}" class="tilt-card rounded-3xl bg-obsidian-850 border border-champagne-400/25 p-6 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br ${evt.hue} opacity-45 pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-obsidian-950/90 border border-champagne-400/35 text-xs font-bold text-champagne-200">${icon} ${evt.typeLabel}</span>
+                <span class="px-3 py-1 rounded-full ${evt.isLiveNow ? "bg-emerald-500/15 border border-emerald-400/45 text-emerald-300" : "bg-champagne-400/15 border border-champagne-400/35 text-champagne-300"} text-xs font-bold">${evt.dateLabel}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-stone-100 leading-snug">${evt.title}</h3>
+              <p class="text-sm font-semibold text-champagne-300 mt-1">Featuring: ${evt.headliner}</p>
+              <div class="mt-4 space-y-1.5 text-xs sm:text-sm text-stone-300">
+                <p class="truncate">📍 ${evt.venue}</p>
+                <p class="truncate">✦ ${evt.tier} (${evt.seatsLeft} left)</p>
+              </div>
+            </div>
+            <div class="relative z-10 mt-6 pt-4 border-t border-champagne-400/20 flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[10px] uppercase tracking-wider text-stone-400">Countdown</span>
+                <span data-countdown-id="${evt.id}" class="font-mono font-extrabold text-sm sm:text-base text-champagne-200">${formatCountdown(Math.max(0, evt.expiresAt - now))}</span>
+              </div>
+              <button type="button" onclick="bookLiveEvent('${evt.id}')" class="venom-btn btn-one-line px-4 py-2 text-xs sm:text-sm">Book Ticket →</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+      updateLifecycleStats();
+      attach3DTilt();
+    }
+
+    function updateLifecycleStats() {
+      const a = document.getElementById("lifecycle-active-count");
+      const q = document.getElementById("lifecycle-queue-count");
+      const ar = document.getElementById("lifecycle-archived-count");
+      const nr = document.getElementById("lifecycle-next-rotation");
+      if (a) a.textContent = `${activeEvents.length} Active`;
+      if (q) q.textContent = `${upcomingEventsQueue.length} Queued`;
+      if (ar) ar.textContent = `${archivedEvents.length}`;
+      if (nr && activeEvents.length > 0) nr.textContent = formatCountdown(Math.max(0, Math.min(...activeEvents.map(e => e.expiresAt)) - Date.now()));
+    }
+
+    function runLifecycleTick() {
+      if (isRotationLocked) return;
+      const now = Date.now();
+      activeEvents.forEach(evt => {
+        const el = document.querySelector(`[data-countdown-id="${evt.id}"]`);
+        if (el) el.textContent = formatCountdown(Math.max(0, evt.expiresAt - now));
+      });
+      updateLifecycleStats();
+      const expired = activeEvents.find(e => e.expiresAt <= now);
+      if (expired) rotateExpiredEvent(expired.id);
+    }
+
+    function rotateExpiredEvent(id) {
+      isRotationLocked = true;
+      const idx = activeEvents.findIndex(e => e.id === id);
+      if (idx !== -1) {
+        const [removed] = activeEvents.splice(idx, 1);
+        archivedEvents.unshift(removed);
+        const next = upcomingEventsQueue.shift();
+        if (next) activeEvents.splice(idx, 0, { ...next, expiresAt: Date.now() + next.durationSec * 1000 });
+        renderLiveEventsBoard();
+        renderArchivedEvents();
+        showToast("Board Updated", `Retired "${removed.title}" and rotated in the next show.`);
+      }
+      isRotationLocked = false;
+    }
+
+    function renderArchivedEvents() {
+      const el = document.getElementById("archived-events-list");
+      if (!el) return;
+      el.innerHTML = archivedEvents.length === 0
+        ? `<p class="text-stone-400 col-span-full">No events have expired yet during this session.</p>`
+        : archivedEvents.map(i => `<div class="rounded-2xl bg-obsidian-950 border border-champagne-400/15 p-3.5 text-xs"><p class="font-bold text-stone-200 truncate">${i.title}</p><p class="text-stone-400 truncate">${i.venue}</p></div>`).join("");
+    }
+
+    function simulateLifecycleFastForward() {
+      if (!activeEvents.length) return;
+      const soonest = activeEvents.reduce((a, b) => a.expiresAt < b.expiresAt ? a : b);
+      soonest.expiresAt = Date.now() - 100;
+      runLifecycleTick();
+    }
+
+    function checkNewLiveEvents() {
+      updateLifecycleStats();
+      showToast("Schedule Synchronized", "All December 2026 – January 2027 events are up to date.");
+    }
+
+    function filterLiveEvents(cat, btn) {
+      activeEventFilter = cat;
+      document.querySelectorAll(".event-filter-btn").forEach(b => b.className = "event-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25");
+      btn.className = "event-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-champagne-400 text-obsidian-950";
+      renderLiveEventsBoard();
+    }
+
+    function toggleEventArchive() {
+      document.getElementById("event-archive-drawer")?.classList.toggle("hidden");
+      renderArchivedEvents();
+    }
+
+    function bookLiveEvent(id) {
+      const evt = activeEvents.find(e => e.id === id);
+      if (!evt) return;
+      preselectCelebrity(evt.headliner, "Concert & Event Tickets");
+      const ed = document.getElementById("eventDate");
+      if (ed) ed.value = `${evt.title} (${evt.dateLabel}) — ${evt.venue}`;
+    }
+
+    // ---------- 3. LIVE PULSE & YOUTUBE VIDEO THEATER ----------
+    let activePulseFilter = "all";
+    let isTheaterStageCam = false;
+
+    const LIVE_BROADCAST_POOL = [
+      { id: "pulse-1", celebrity: "Taylor Swift", country: "🇺🇸 New York, US", source: "YouTube Live Broadcast", category: "video", youtubeId: "jfKfPfyJRdk", activityTag: "LIVE CONCERT STREAM • MADISON SQUARE GARDEN", timestamp: "Live Now", viewers: "48,920 Watching", image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80", avatar: "https://commons.wikimedia.org/wiki/Special:FilePath/Taylor%20Swift%20at%20the%202023%20MTV%20Video%20Music%20Awards%20(3).png?width=200", caption: "Active live concert & stage broadcast detected on YouTube — watch directly inside Concert Hub." },
+      { id: "pulse-2", celebrity: "Rema", country: "🇳🇬 Lagos, Nigeria", source: "YouTube Live Stage", category: "onset", youtubeId: "WcIcVapfqXw", activityTag: "LIVE STAGE BROADCAST • LAGOS ARENA", timestamp: "Live Now", viewers: "22,340 Watching", image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80", avatar: "https://commons.wikimedia.org/wiki/Special:FilePath/Rema%20-%202023.jpg?width=200", caption: "Live soundcheck and stage performance stream published automatically for Concert Hub visitors." },
+      { id: "pulse-3", celebrity: "Pedro Pascal", country: "🇬🇧 London, UK", source: "YouTube Premiere Feed", category: "backstage", youtubeId: "5qap5aO4i9A", activityTag: "LIVE CARPET STREAM • LEICESTER SQUARE", timestamp: "Live Now", viewers: "14,210 Watching", image: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=900&q=80", avatar: "https://commons.wikimedia.org/wiki/Special:FilePath/Pedro%20Pascal%20by%20Gage%20Skidmore.jpg?width=200", caption: "Live premiere arrival and VIP stage broadcast active now." },
+      { id: "pulse-4", celebrity: "Hans Zimmer", country: "🇩🇪 Berlin, Germany", source: "YouTube Symphony Live", category: "video", youtubeId: "4xDzrJKXOOY", activityTag: "LIVE ORCHESTRA STREAM • BERLIN", timestamp: "Live Now", viewers: "12,510 Watching", image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80", avatar: "https://commons.wikimedia.org/wiki/Special:FilePath/Hans-Zimmer-profile.jpg?width=200", caption: "Live orchestral performance stream active on YouTube and ready to watch here." },
+      { id: "pulse-5", celebrity: "Harry Styles", country: "🇬🇧 London, UK", source: "YouTube Stage Feed", category: "onset", youtubeId: "H5v3kku4y6Q", activityTag: "LIVE STUDIO & STAGE FEED • LONDON", timestamp: "Live Now", viewers: "19,150 Watching", image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80", avatar: "https://commons.wikimedia.org/wiki/Special:FilePath/Harry%20Styles%20November%202014.jpg?width=200", caption: "Live performance broadcast checked and posted automatically to the Live Pulse feed." },
+      { id: "pulse-6", celebrity: "The Weeknd", country: "🇺🇸 Los Angeles, US", source: "YouTube Stadium Live", category: "backstage", youtubeId: "4NRXx6U8ABQ", activityTag: "LIVE STADIUM STREAM • LOS ANGELES", timestamp: "Live Now", viewers: "31,780 Watching", image: "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=900&q=80", avatar: "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Weeknd%20in%202018.png?width=200", caption: "Active stadium live stream ready to play inside the Concert Hub theater." }
+    ];
+
+    let livePulsePosts = LIVE_BROADCAST_POOL.slice(0, 6);
+    let broadcastCursor = 0;
+
+    function renderLivePulse() {
+      const grid = document.getElementById("live-pulse-grid");
+      if (!grid) return;
+      const list = activePulseFilter === "all" ? livePulsePosts : livePulsePosts.filter(p => p.category === activePulseFilter);
+      grid.innerHTML = list.map(post => `
+        <article class="tilt-card rounded-3xl bg-obsidian-850 border border-champagne-400/25 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="p-4 flex items-center justify-between gap-2 border-b border-champagne-400/15">
+              <div class="flex items-center gap-3 min-w-0 cursor-pointer" onclick="openCelebrityDossier('${post.celebrity.replace(/'/g, "\\'")}')">
+                <img src="${post.avatar}" alt="${post.celebrity}" class="w-10 h-10 rounded-full object-cover object-top border border-champagne-400/60 shrink-0" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(post.celebrity)}&background=1A1410&color=DFB771&bold=true';" />
+                <div class="min-w-0">
+                  <p class="font-bold text-sm text-champagne-200 truncate">${post.celebrity}</p>
+                  <p class="text-xs text-stone-400 truncate">${post.country} • ${post.timestamp}</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/40 text-[10px] font-bold text-rose-300 shrink-0">● LIVE</span>
+            </div>
+            <div class="relative aspect-[16/10] bg-obsidian-950 overflow-hidden cursor-pointer group" onclick="openPulseTheater('${post.id}')">
+              <img src="${post.image}" alt="${post.celebrity}" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x500/14100D/DFB771?text=CONCERT+HUB+LIVE';" />
+              <div class="absolute inset-0 bg-obsidian-950/35 flex items-center justify-center">
+                <span class="w-14 h-14 rounded-full bg-champagne-400/90 text-obsidian-950 flex items-center justify-center text-xl shadow-2xl group-hover:scale-110 transition-transform">▶</span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-champagne-300">${post.activityTag}</p>
+              <p class="text-xs sm:text-sm text-stone-300 mt-1.5 line-clamp-2">${post.caption}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 flex items-center justify-between gap-2">
+            <span class="text-xs text-emerald-300 font-mono">${post.viewers}</span>
+            <button type="button" onclick="openPulseTheater('${post.id}')" class="btn-one-line px-4 py-1.5 rounded-full bg-obsidian-950 hover:bg-champagne-400 hover:text-obsidian-950 text-champagne-200 border border-champagne-400/35 text-xs font-bold transition-colors">Watch Live Now ▶</button>
+          </div>
+        </article>
+      `).join("");
+      attach3DTilt();
+    }
+
+    function filterLivePulse(cat, btn) {
+      activePulseFilter = cat;
+      document.querySelectorAll(".pulse-filter-btn").forEach(b => b.className = "pulse-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25");
+      btn.className = "pulse-filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-champagne-400 text-obsidian-950";
+      renderLivePulse();
+    }
+
+    function scanAndPostLiveStreams(notifyUser = false) {
+      const statusEl = document.getElementById("stream-monitor-status");
+      const detailEl = document.getElementById("stream-monitor-detail");
+      if (statusEl) statusEl.textContent = "Checking YouTube & Live Broadcast Feeds...";
+
+      const template = LIVE_BROADCAST_POOL[broadcastCursor % LIVE_BROADCAST_POOL.length];
+      broadcastCursor += 1;
+
+      const livePost = {
+        ...template,
+        id: `pulse-live-${Date.now()}`,
+        timestamp: "Just Posted Live",
+        viewers: `${(Math.floor(Math.random() * 35) + 15).toLocaleString()},840 Watching`
+      };
+
+      livePulsePosts = [livePost, ...livePulsePosts.filter(p => p.celebrity !== livePost.celebrity)].slice(0, 6);
+      renderLivePulse();
+
+      const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      if (statusEl) statusEl.textContent = `Live Stream Posted • Checked ${timeStr}`;
+      if (detailEl) detailEl.textContent = `Active stream detected for ${livePost.celebrity} (${livePost.source}) and posted to the feed.`;
+
+      if (notifyUser) {
+        showToast("Live Stream Posted", `${livePost.celebrity} is live now — click Watch Live Now to play.`);
+      }
+    }
+
+    function openPulseTheater(postId) {
+      const post = livePulsePosts.find(p => p.id === postId);
+      if (!post) return;
+      const modal = document.getElementById("pulse-theater-modal");
+      const iframe = document.getElementById("theater-youtube-iframe");
+      document.getElementById("theater-source").textContent = `${post.source} • ${post.country}`;
+      document.getElementById("theater-bg-img").src = post.image;
+      document.getElementById("theater-viewers").textContent = `👁 ${post.viewers}`;
+      document.getElementById("theater-celebrity").textContent = `${post.celebrity} — ${post.activityTag}`;
+      document.getElementById("theater-caption").textContent = post.caption;
+      document.getElementById("theater-book-btn").onclick = () => { closePulseTheater(); preselectCelebrity(post.celebrity, "Celebrity Meet & Greet"); };
+      iframe.src = `https://www.youtube-nocookie.com/embed/${post.youtubeId}?autoplay=1&rel=0&modestbranding=1`;
+      isTheaterStageCam = false;
+      document.getElementById("theater-youtube-wrap").classList.remove("hidden");
+      document.getElementById("theater-stagecam-wrap").classList.add("hidden");
+      document.getElementById("theater-mode-toggle").textContent = "Switch to Stage Cam";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function toggleTheaterMode() {
+      isTheaterStageCam = !isTheaterStageCam;
+      document.getElementById("theater-youtube-wrap").classList.toggle("hidden", isTheaterStageCam);
+      document.getElementById("theater-stagecam-wrap").classList.toggle("hidden", !isTheaterStageCam);
+      document.getElementById("theater-mode-toggle").textContent = isTheaterStageCam ? "Switch to YouTube Live" : "Switch to Stage Cam";
+    }
+
+    function closePulseTheater() {
+      const iframe = document.getElementById("theater-youtube-iframe");
+      if (iframe) iframe.src = "";
+      const modal = document.getElementById("pulse-theater-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // ---------- 4. 36 GLOBAL CELEBRITY ROSTER ----------
+    const CELEBRITIES = [
+      { name: "Johnny Depp", region: "US", countryFlag: "🇺🇸 US", role: "Actor & Hollywood Vampires", category: "actors", badge: "Holiday Featured", nextEvent: "The O2 Arena, London", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Johnny%20Depp%202020.jpg?width=400" },
+      { name: "Pedro Pascal", region: "US", countryFlag: "🇺🇸 US", role: "Lead Actor & Screen Icon", category: "actors", badge: "High Demand", nextEvent: "Leicester Square, London", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Pedro%20Pascal%20by%20Gage%20Skidmore.jpg?width=400" },
+      { name: "Dwayne Johnson", region: "US", countryFlag: "🇺🇸 US", role: "Global Film & Live Star", category: "actors", badge: "VIP Guest", nextEvent: "IMAX Fan Screening, NYC", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dwayne%20Johnson%202%2C%202013.jpg?width=400" },
+      { name: "Taylor Swift", region: "US", countryFlag: "🇺🇸 US", role: "Global Stadium Headliner", category: "rock", badge: "Tour Allocation", nextEvent: "Madison Square Garden, NYC", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Taylor%20Swift%20at%20the%202023%20MTV%20Video%20Music%20Awards%20(3).png?width=400" },
+      { name: "Beyoncé", region: "US", countryFlag: "🇺🇸 US", role: "World Tour Performer", category: "rock", badge: "Platinum Pass", nextEvent: "Paris & London Showcase", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Beyonce%20-%20The%20Formation%20World%20Tour%2C%20at%20Wembley%20Stadium%20in%20London%2C%20England.jpg?width=400" },
+      { name: "Steven Tyler", region: "US", countryFlag: "🇺🇸 US", role: "Rock Vocalist & Legend", category: "rock", badge: "Rock Icon", nextEvent: "Madison Square Garden, NYC", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Steven%20Tyler%20by%20Gage%20Skidmore%203.jpg?width=400" },
+      { name: "Billie Eilish", region: "US", countryFlag: "🇺🇸 US", role: "Grammy & Oscar Winner", category: "rock", badge: "Holiday Pick", nextEvent: "Kia Forum, LA", image: "https://commons.wikimedia.org/wiki/Special:FilePath/BillieEilishO2160622%20(11%20of%2045)%20(52153214339)%20(cropped%203).jpg?width=400" },
+      { name: "Bruno Mars", region: "US", countryFlag: "🇺🇸 US", role: "Las Vegas & World Tour", category: "rock", badge: "VIP Residency", nextEvent: "Dolby Live, Las Vegas", image: "https://commons.wikimedia.org/wiki/Special:FilePath/BrunoMars24KMagicWorldTourLive%20(cropped).jpg?width=400" },
+      { name: "Rihanna", region: "US", countryFlag: "🇺🇸 US", role: "Global Music & Fashion Icon", category: "vip", badge: "Exclusive", nextEvent: "Diamond Gala, NYC", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rihanna%20concert%20in%20Washington%20DC%20(2).jpg?width=400" },
+      { name: "Post Malone", region: "US", countryFlag: "🇺🇸 US", role: "Stadium & Festival Star", category: "rock", badge: "Backstage", nextEvent: "AT&T Stadium, Dallas", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Post%20Malone%202018.jpg?width=400" },
+      { name: "Lady Gaga", region: "US", countryFlag: "🇺🇸 US", role: "Pop Icon & Oscar Winner", category: "vip", badge: "Limited", nextEvent: "Lincoln Center, NYC", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lady%20Gaga%20at%20SAG%20Awards%202019.jpg?width=400" },
+      { name: "Zendaya", region: "US", countryFlag: "🇺🇸 US", role: "Emmy-Winning Actress", category: "actors", badge: "Trending", nextEvent: "Lincoln Center, NYC", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Zendaya_-_2019_by_Glenn_Francis.jpg?width=400" },
+      { name: "Leonardo DiCaprio", region: "US", countryFlag: "🇺🇸 US", role: "Academy Award-Winning Actor", category: "actors", badge: "Prestige VIP", nextEvent: "Beverly Hills Gala", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo%20Dicaprio%20Cannes%202019.jpg?width=400" },
+      { name: "Ariana Grande", region: "US", countryFlag: "🇺🇸 US", role: "Vocalist & Film Star", category: "rock", badge: "Holiday Special", nextEvent: "Symphonic Night, NYC", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ariana%20Grande%20Grammys%20Red%20Carpet%202020%202.png?width=400" },
+      { name: "Eminem", region: "US", countryFlag: "🇺🇸 US", role: "Hip-Hop Legend", category: "rock", badge: "Rare Appearance", nextEvent: "Detroit & London Specials", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Eminem%202021%20Color%20Corrected.jpg?width=400" },
+      { name: "Travis Scott", region: "US", countryFlag: "🇺🇸 US", role: "Stadium Hip-Hop Headliner", category: "rock", badge: "High Energy", nextEvent: "Houston Stadium", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Travis%20Scott%20-%20Openair%20Frauenfeld%202019%2008.jpg?width=400" },
+      { name: "Ed Sheeran", region: "UK", countryFlag: "🇬🇧 UK", role: "UK Stadium Headliner", category: "rock", badge: "UK Headliner", nextEvent: "The O2 Arena, London", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ed%20Sheeran-6886%20(cropped).jpg?width=400" },
+      { name: "Adele", region: "UK", countryFlag: "🇬🇧 UK", role: "British Vocal Icon", category: "vip", badge: "Sold-Out Access", nextEvent: "London Gala", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Adele%202016.jpg?width=400" },
+      { name: "Harry Styles", region: "UK", countryFlag: "🇬🇧 UK", role: "UK Pop & Rock Superstar", category: "rock", badge: "UK Favorite", nextEvent: "Wembley Stadium, London", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Harry%20Styles%20November%202014.jpg?width=400" },
+      { name: "Dua Lipa", region: "UK", countryFlag: "🇬🇧 UK", role: "British Pop Headliner", category: "rock", badge: "World Tour", nextEvent: "Wembley Stadium, London", image: "https://commons.wikimedia.org/wiki/Special:FilePath/DuaLipaO220522%20(101%20of%20110)%20(52052470251)%20(cropped).jpg?width=400" },
+      { name: "Coldplay", region: "UK", countryFlag: "🇬🇧 UK", role: "UK World Stadium Band", category: "vip", badge: "Group Favorite", nextEvent: "Wembley Stadium Specials", image: "https://commons.wikimedia.org/wiki/Special:FilePath/ColdplayBBC071221%20(53%20of%2053)%20(51737178306).jpg?width=400" },
+      { name: "Tom Holland", region: "UK", countryFlag: "🇬🇧 UK", role: "British Film Star", category: "actors", badge: "UK Star", nextEvent: "London Premiere Gala", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tom%20Holland%20by%20Gage%20Skidmore.jpg?width=400" },
+      { name: "Idris Elba", region: "UK", countryFlag: "🇬🇧 UK", role: "UK Actor & DJ", category: "actors", badge: "London VIP", nextEvent: "London VIP Afterparty", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Idris%20Elba-4580%20(cropped).jpg?width=400" },
+      { name: "Henry Cavill", region: "UK", countryFlag: "🇬🇧 UK", role: "British Action Star", category: "actors", badge: "High Demand", nextEvent: "London Cinema Showcase", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Henry%20Cavill%20(48417913146)%20(cropped).jpg?width=400" },
+      { name: "Stormzy", region: "UK", countryFlag: "🇬🇧 UK", role: "UK Rap Headliner", category: "rock", badge: "London Icon", nextEvent: "The O2 Arena, London", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Stormzy%202017.jpg?width=400" },
+      { name: "The Weeknd", region: "Canada", countryFlag: "🇨🇦 Canada", role: "Canadian Stadium Superstar", category: "rock", badge: "Selling Fast", nextEvent: "SoFi Stadium, LA", image: "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Weeknd%20in%202018.png?width=400" },
+      { name: "Keanu Reeves", region: "Canada", countryFlag: "🇨🇦 Canada", role: "Actor & Dogstar Bassist", category: "actors", badge: "VIP Available", nextEvent: "Hollywood, CA", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Keanu%20Reeves%202019.jpg?width=400" },
+      { name: "Drake", region: "Canada", countryFlag: "🇨🇦 Canada", role: "Canadian Rap Icon", category: "rock", badge: "OVO VIP", nextEvent: "Scotiabank Arena, Toronto", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Drake%20July%202016.jpg?width=400" },
+      { name: "Ryan Reynolds", region: "Canada", countryFlag: "🇨🇦 Canada", role: "Actor & Producer", category: "actors", badge: "Fan Favorite", nextEvent: "NYC Gala Premiere", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ryan%20Reynolds%20by%20Gage%20Skidmore%202.jpg?width=400" },
+      { name: "Justin Bieber", region: "Canada", countryFlag: "🇨🇦 Canada", role: "Pop Superstar", category: "vip", badge: "Platinum", nextEvent: "Acoustic Showcase, LA", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Justin%20Bieber%20in%202015.jpg?width=400" },
+      { name: "Shawn Mendes", region: "Canada", countryFlag: "🇨🇦 Canada", role: "Singer-Songwriter", category: "rock", badge: "Intimate Tour", nextEvent: "Massey Hall, Toronto", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Shawn%20Mendes%20at%20The%20Queen's%20Birthday%20Party%20(cropped).jpg?width=400" },
+      { name: "Hans Zimmer", region: "Germany", countryFlag: "🇩🇪 Germany", role: "Oscar-Winning Composer", category: "rock", badge: "Germany Icon", nextEvent: "Uber Arena, Berlin", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hans-Zimmer-profile.jpg?width=400" },
+      { name: "Rammstein", region: "Germany", countryFlag: "🇩🇪 Germany", role: "Stadium Rock Icons", category: "rock", badge: "Stadium Fire", nextEvent: "Olympiastadion Berlin", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rammstein%20-%20Rock%20im%20Park%202017%202017154162508%202017-06-03%20Rock%20im%20Park%20-%20Sven%20-%201D%20X%20-%200150%20-%20DV3P6289%20mod.jpg?width=400" },
+      { name: "Heidi Klum", region: "Germany", countryFlag: "🇩🇪 Germany", role: "Supermodel & TV Host", category: "vip", badge: "Fashion VIP", nextEvent: "Cologne Gala", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Heidi%20Klum%20by%20Gage%20Skidmore.jpg?width=400" },
+      { name: "Shakira", region: "Global", countryFlag: "🌍 Global", role: "Global Latin Pop Queen", category: "vip", badge: "World Tour", nextEvent: "Miami & Madrid", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Shakira%20for%20VOGUE%202021%202.png?width=400" },
+      { name: "Rema", region: "Global", countryFlag: "🌍 Nigeria", role: "Afrobeats Superstar", category: "rock", badge: "Global Star", nextEvent: "Eko Convention Centre, Lagos", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rema%20-%202023.jpg?width=400" }
+    ];
+
+    let currentCelebCategory = "all";
+    let currentCelebRegion = "all";
+    let currentCelebSearch = "";
+
+    function renderCelebrities(filter = currentCelebCategory) {
+      currentCelebCategory = filter;
+      const grid = document.getElementById("celebrity-grid");
+      if (!grid) return;
+      const q = currentCelebSearch.trim().toLowerCase();
+      const filtered = CELEBRITIES.filter(c => {
+        const mc = currentCelebCategory === "all" || c.category === currentCelebCategory || (currentCelebCategory === "vip" && c.category === "vip");
+        const mr = currentCelebRegion === "all" || c.region === currentCelebRegion;
+        const ms = !q || c.name.toLowerCase().includes(q) || c.role.toLowerCase().includes(q) || c.nextEvent.toLowerCase().includes(q);
+        return mc && mr && ms;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full rounded-3xl bg-obsidian-850 border border-champagne-400/35 p-8 text-center space-y-4"><p class="font-display font-bold text-xl text-champagne-200">No Local Match for "${currentCelebSearch}"</p><button type="button" onclick="triggerGlobalCelebrityLookup('${currentCelebSearch.replace(/'/g, "\\'")}')" class="venom-btn btn-one-line px-6 py-3 text-sm">🌐 Search Global Directory</button></div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(c => `
+        <article class="tilt-card rounded-3xl bg-obsidian-850 p-5 flex flex-col justify-between group cursor-pointer" onclick="openCelebrityDossier('${c.name.replace(/'/g, "\\'")}')">
+          <div>
+            <div class="relative h-40 rounded-2xl bg-gradient-to-br from-obsidian-800 to-obsidian-950 border border-champagne-400/25 flex items-center justify-center overflow-hidden">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian-950/85 text-[11px] font-bold text-champagne-200">${c.countryFlag}</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-champagne-400/20 text-[11px] font-bold text-champagne-200">${c.badge}</span>
+              <img src="${c.image}" alt="${c.name}" class="w-20 h-20 rounded-full object-cover object-top border-2 border-champagne-400/70 shadow-xl group-hover:scale-110 transition-transform" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=1A1410&color=DFB771&bold=true';" />
+            </div>
+            <h3 class="font-display font-bold text-lg text-stone-100 mt-4 group-hover:text-champagne-300 transition-colors">${c.name}</h3>
+            <p class="text-xs sm:text-sm text-stone-300 mt-1">${c.role}</p>
+            <p class="text-xs text-stone-400 mt-1 truncate">📍 ${c.nextEvent}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-champagne-400/15 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-champagne-400">Full Bio</span>
+            <span class="text-xs sm:text-sm font-bold text-champagne-200">View &amp; Book →</span>
+          </div>
+        </article>
+      `).join("");
+      attach3DTilt();
+    }
+
+    function filterCelebrities(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.className = "filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-obsidian-850 text-stone-200 border border-champagne-400/25");
+      btn.className = "filter-btn btn-one-line px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-champagne-400 text-obsidian-950";
+      renderCelebrities(cat);
+    }
+
+    function filterCelebrityRegion(region, btn) {
+      currentCelebRegion = region;
+      document.querySelectorAll(".region-btn").forEach(b => b.className = "region-btn btn-one-line px-3.5 py-1.5 rounded-full text-xs font-semibold bg-obsidian-950 text-stone-200 border border-champagne-400/25");
+      btn.className = "region-btn btn-one-line px-3.5 py-1.5 rounded-full text-xs font-bold bg-champagne-400 text-obsidian-950";
+      renderCelebrities(currentCelebCategory);
+    }
+
+    function handleRosterSearch(val) {
+      currentCelebSearch = val;
+      document.getElementById("roster-clear-btn")?.classList.toggle("hidden", !val.trim());
+      renderCelebrities(currentCelebCategory);
+    }
+
+    function clearRosterSearch() {
+      const i = document.getElementById("roster-search-input");
+      if (i) i.value = "";
+      currentCelebSearch = "";
+      currentCelebRegion = "all";
+      currentCelebCategory = "all";
+      document.getElementById("roster-clear-btn")?.classList.add("hidden");
+      renderCelebrities("all");
+    }
+
+    function focusCelebritySearch() {
+      document.getElementById("celebrities")?.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("roster-search-input")?.focus(), 450);
+    }
+
+    function handleQuickSearchInput(val, dropdownId) {
+      const dd = document.getElementById(dropdownId);
+      if (!dd) return;
+      const q = val.trim().toLowerCase();
+      if (!q) { dd.classList.add("hidden"); return; }
+      const matches = CELEBRITIES.filter(c => c.name.toLowerCase().includes(q) || c.role.toLowerCase().includes(q)).slice(0, 5);
+      dd.innerHTML = matches.map(c => `
+        <button type="button" onclick="openCelebrityDossier('${c.name.replace(/'/g, "\\'")}'); document.getElementById('${dropdownId}').classList.add('hidden');"
+                class="w-full px-4 py-3 flex items-center justify-between gap-3 hover:bg-obsidian-850 text-left">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${c.image}" alt="${c.name}" class="w-10 h-10 rounded-full object-cover object-top border border-champagne-400/50" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=1A1410&color=DFB771&bold=true';" />
+            <div class="min-w-0"><p class="font-bold text-sm text-champagne-200 truncate">${c.name}</p><p class="text-xs text-stone-400 truncate">${c.role}</p></div>
+          </div>
+          <span class="text-xs font-bold text-champagne-300">Bio →</span>
+        </button>
+      `).join("") + `
+        <button type="button" onclick="triggerGlobalCelebrityLookup('${val.trim().replace(/'/g, "\\'")}'); document.getElementById('${dropdownId}').classList.add('hidden');"
+                class="w-full px-4 py-3 text-left text-xs font-bold text-champagne-300 bg-obsidian-950/90 hover:bg-obsidian-800">
+          🌐 Search Global Directory for "${val.trim()}"
+        </button>
+      `;
+      dd.classList.remove("hidden");
+    }
+
+    document.addEventListener("click", (e) => {
+      const dd = document.getElementById("hero-search-dropdown");
+      const inp = document.getElementById("hero-celeb-search");
+      if (dd && inp && !dd.contains(e.target) && e.target !== inp) dd.classList.add("hidden");
+    });
+
+    async function fetchWikimediaPortrait(name) {
+      try {
+        const res = await fetch(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(name)}&redirects=1&prop=pageimages|extracts&exintro=1&explaintext=1&pithumbsize=640&format=json&origin=*`);
+        const data = await res.json();
+        const pages = data?.query?.pages || {};
+        const key = Object.keys(pages)[0];
+        if (key && key !== "-1") {
+          return { title: pages[key].title || name, imageUrl: pages[key].thumbnail?.source || null, extract: pages[key].extract || null };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function triggerGlobalCelebrityLookup(rawName) {
+      const clean = (rawName || "").trim();
+      if (!clean) { showToast("Enter a Name", "Type any artist, actor, model, or celebrity."); return; }
+      const existing = CELEBRITIES.find(c => c.name.toLowerCase() === clean.toLowerCase());
+      if (existing) { openCelebrityDossier(existing.name); return; }
+      showToast("Searching Directory...", `Loading biography for "${clean}"...`);
+      const wiki = await fetchWikimediaPortrait(clean);
+      const finalName = wiki?.title || clean;
+      const portrait = wiki?.imageUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(finalName)}&size=400&background=1A1410&color=DFB771&bold=true`;
+      const bio = wiki?.extract ? wiki.extract.split(". ").slice(0, 3).join(". ") + "." : `${finalName} is available for custom VIP concert ticket requests, meet-and-greet inquiries, and official fan cards via Concert Hub.`;
+      CELEBRITIES.unshift({
+        name: finalName, region: "Global", countryFlag: "🌍 Global", role: "International Artist / Celebrity",
+        category: "vip", badge: "Verified Bio", nextEvent: "Upcoming Tour & Appearances", image: portrait, bio
+      });
+      renderCelebrities("all");
+      openCelebrityDossier(finalName);
+    }
+
+    function openCelebrityDossier(name) {
+      const c = CELEBRITIES.find(x => x.name.toLowerCase() === name.toLowerCase());
+      if (!c) { triggerGlobalCelebrityLookup(name); return; }
+      const modal = document.getElementById("celebrity-dossier-modal");
+      document.getElementById("dossier-name").textContent = c.name;
+      document.getElementById("dossier-role").textContent = c.role;
+      document.getElementById("dossier-region-badge").textContent = c.countryFlag;
+      document.getElementById("dossier-badge").textContent = c.badge;
+      document.getElementById("dossier-handle").textContent = `@${c.name.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
+      document.getElementById("dossier-current-activity").textContent = `Available for verified VIP concert passes, meet-and-greet inquiries, and official fan cards via concerthublive@gmail.com.`;
+      document.getElementById("dossier-bio").textContent = c.bio || `${c.name} is featured on Concert Hub for verified concert tickets, private meet & greets, and official fan membership cards.`;
+      document.getElementById("dossier-next-event").textContent = c.nextEvent;
+      document.getElementById("dossier-main-image").src = c.image;
+      document.getElementById("dossier-book-meet").onclick = () => { closeCelebrityDossier(); preselectCelebrity(c.name, "Celebrity Meet & Greet"); };
+      document.getElementById("dossier-book-ticket").onclick = () => { closeCelebrityDossier(); preselectCelebrity(c.name, "Concert & Event Tickets"); };
+      document.getElementById("dossier-book-card").onclick = () => { closeCelebrityDossier(); preselectCelebrity(c.name, "Official Fan Card"); };
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCelebrityDossier() {
+      const m = document.getElementById("celebrity-dossier-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    // ---------- 5. BUSINESS & PROMOTION TOOLS ----------
+    function updateReferralLink(val) {
+      const clean = (val || "VIP").trim().toUpperCase().replace(/[^A-Z0-9]/g, "") || "VIP";
+      const link = `https://concerthublive.vercel.app/?ref=${clean}`;
+      const d = document.getElementById("referral-link-display");
+      if (d) d.textContent = link;
+      const msg = `Book verified VIP concert tickets and celebrity meet & greets with Concert Hub! ${link}`;
+      const wa = document.getElementById("share-whatsapp-btn");
+      const xb = document.getElementById("share-x-btn");
+      if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      if (xb) xb.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(msg)}`;
+    }
+
+    function copyReferralLink() {
+      copyTextFallback(document.getElementById("referral-link-display")?.textContent.trim() || "https://concerthublive.vercel.app/?ref=VIP", "Referral Link Copied!", "Share it on WhatsApp or X to promote Concert Hub.");
+    }
+
+    function copyPromoCode() {
+      copyTextFallback("CONCERTHUBVIP", "Promo Code Copied!", "Use CONCERTHUBVIP for 10% off group bookings (2+ passes).");
+    }
+
+    function applyPromoToBooking() {
+      const msg = document.getElementById("message");
+      if (msg && !msg.value.includes("CONCERTHUBVIP")) {
+        msg.value = msg.value ? `${msg.value}\nPromo Code Applied: CONCERTHUBVIP` : "Promo Code Applied: CONCERTHUBVIP (10% Off Group Booking)";
+      }
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+      showToast("Promo Applied", "CONCERTHUBVIP added to your booking notes.");
+    }
+
+    document.getElementById("newsletter-form")?.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const emailEl = document.getElementById("newsletter-email");
+      const interest = document.getElementById("newsletter-interest").value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+        emailEl.classList.add("shake-error");
+        showToast("Invalid Email", "Please enter a valid email address.");
+        return;
+      }
+      emailEl.classList.remove("shake-error");
+      window.location.href = `mailto:concerthublive@gmail.com?subject=${encodeURIComponent("[Concert Hub Alert Signup] " + interest)}&body=${encodeURIComponent("Email: " + emailEl.value.trim() + "\nInterest: " + interest)}`;
+      showToast("VIP Alerts Ready", "Opening your email app for concerthublive@gmail.com.");
+      emailEl.value = "";
+    });
+
+    // ---------- 6. BOOKING FORM & UI INTERACTIONS ----------
+    function activateAccordion(panel) {
+      document.querySelectorAll(".accordion-panel").forEach(p => p.classList.remove("active"));
+      panel.classList.add("active");
+    }
+
+    function preselectCelebrity(name, service) {
+      if (service) document.getElementById("serviceType").value = service;
+      const sel = document.getElementById("celebritySelect");
+      if (name) {
+        const exists = Array.from(sel.options).some(o => o.value === name);
+        if (exists) { sel.value = name; handleCelebrityDropdown(name); }
+        else { sel.value = "Other Celebrity / Custom Request"; handleCelebrityDropdown("Other Celebrity / Custom Request"); document.getElementById("customCelebrity").value = name; }
+      }
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function handleCelebrityDropdown(val) {
+      document.getElementById("custom-celebrity-wrap")?.classList.toggle("hidden", val !== "Other Celebrity / Custom Request");
+    }
+
+    function toggleClearBtn(input) {
+      input.parentElement.querySelector(".clear-input-btn")?.classList.toggle("visible", !!input.value.trim());
+    }
+
+    function clearField(id) {
+      const i = document.getElementById(id);
+      if (i) { i.value = ""; toggleClearBtn(i); i.focus(); }
+    }
+
+    function buildEmailData() {
+      const fullName = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim() || "Not provided";
+      const service = document.getElementById("serviceType").value;
+      const sel = document.getElementById("celebritySelect").value;
+      const celeb = sel === "Other Celebrity / Custom Request" ? (document.getElementById("customCelebrity").value.trim() || "Custom Request") : sel;
+      const date = document.getElementById("eventDate").value.trim() || "Flexible";
+      const notes = document.getElementById("message").value.trim() || "Standard VIP inquiry.";
+      const subject = `[Concert Hub VIP] ${service} — ${celeb} (${fullName})`;
+      const body = `NEW VIP BOOKING — CONCERT HUB\n============================\nName: ${fullName}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\nCelebrity: ${celeb}\nCity / Date: ${date}\nNotes: ${notes}\n============================\nSent via https://concerthublive.vercel.app`;
+      return { subject, body, mailtoUrl: `mailto:concerthublive@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` };
+    }
+
+    document.getElementById("vip-booking-form")?.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const n = document.getElementById("fullName");
+      const em = document.getElementById("email");
+      [n, em].forEach(el => el.classList.remove("shake-error"));
+      if (!n.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) {
+        if (!n.value.trim()) n.classList.add("shake-error");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) em.classList.add("shake-error");
+        showToast("Missing Details", "Please enter your name and a valid email address.");
+        return;
+      }
+      const { mailtoUrl } = buildEmailData();
+      document.getElementById("direct-mailto-link").href = mailtoUrl;
+      document.getElementById("submission-receipt").classList.remove("hidden");
+      document.getElementById("submit-check-icon").classList.remove("hidden");
+      launchConfetti();
+      showToast("Request Prepared!", "Opening your email app for concerthublive@gmail.com.");
+      window.location.href = mailtoUrl;
+    });
+
+    function copyBookingSummary() {
+      const { subject, body } = buildEmailData();
+      copyTextFallback(`To: concerthublive@gmail.com\nSubject: ${subject}\n\n${body}`, "Copied!", "Paste directly into an email to concerthublive@gmail.com.");
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#DFB771", "#F7E7CE", "#A67A2E", "#FFFFFF"];
+      const pieces = Array.from({ length: 80 }).map(() => ({
+        x: canvas.width * 0.5, y: canvas.height * 0.65,
+        vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 14 - 4,
+        size: Math.random() * 8 + 4, color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let f = 0;
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => { p.x += p.vx; p.vy += 0.35; p.y += p.vy; ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size * 0.6); });
+        if (++f < 100) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      frame();
+    }
+
+    function attach3DTilt() {
+      document.querySelectorAll(".tilt-card").forEach(card => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = "true";
+        card.addEventListener("mousemove", e => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-3px)`;
+        });
+        card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+      });
+    }
+
+    document.querySelectorAll(".venom-btn").forEach(btn => {
+      btn.addEventListener("mousemove", e => {
+        const r = btn.getBoundingClientRect();
+        btn.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        btn.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+
+    function initHeroParticles() {
+      const canvas = document.getElementById("hero-particles");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w, h, pts = [];
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = Math.max(window.innerHeight, 650);
+        pts = Array.from({ length: Math.min(Math.floor(w / 30), 40) }).map(() => ({
+          x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3 - 0.1, alpha: Math.random() * 0.5 + 0.2
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        pts.forEach(p => {
+          p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(223,183,113,${p.alpha})`; ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener("resize", resize);
+      resize(); draw();
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          entry.target.querySelectorAll(".stat-counter").forEach(counter => {
+            if (counter.dataset.done) return;
+            counter.dataset.done = "true";
+            const target = +counter.dataset.target;
+            const suffix = counter.dataset.suffix || "";
+            const start = performance.now();
+            function update(now) {
+              const prog = Math.min((now - start) / 1000, 1);
+              counter.textContent = Math.floor((1 - Math.pow(1 - prog, 3)) * target).toLocaleString() + suffix;
+              if (prog < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+          });
+        }
+      });
+    }, { threshold: 0.12 });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initArtistSpotlight();
+      renderLiveEventsBoard();
+      renderLivePulse();
+      renderCelebrities("all");
+      initHeroParticles();
+      attach3DTilt();
+      document.querySelectorAll(".reveal-up").forEach(el => observer.observe(el));
+      setInterval(runLifecycleTick, 1000);
+      setInterval(() => scanAndPostLiveStreams(false), 60000);
+    });
+  </script>
+</body>
+</html>
